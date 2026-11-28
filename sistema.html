@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema · Bruna Barbosa Estética</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bruna Sistema">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f3;--card:#fff;--ink:#3a2a25;--mut:#8a7b76;--line:#e6d8cf;--pri:#a86f64;--pri2:#f3e4de;--ok:#2f8f5b;--okbg:#e3f4ea;--bad:#c0392b;--badbg:#fbe5e2;--warn:#a8741a;--warnbg:#fbf0d9;--blue:#3c6fa8;--bluebg:#e4eef8}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+#app{max-width:720px;margin:0 auto;padding:0 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 8px}
+header h1{font:500 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:0;color:#5b4038}
+.login{max-width:380px;margin:12vh auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center}
+.login h2{font:500 30px/1.1 "Cormorant Garamond",Georgia,serif;color:#5b4038;margin:0}
+.login .sub{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--pri);margin:6px 0 22px}
+.login label.f{text-align:left}
+header small{color:var(--mut);display:block;font-weight:400;font-size:12px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.btn.sm{padding:5px 9px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--bad);border-color:#efc4be}
+.btn.ok{background:var(--okbg);color:var(--ok);border-color:#bfe3cd}
+.btn.no{background:var(--badbg);color:var(--bad);border-color:#efc4be}
+.icon{border:none;background:transparent;font-size:20px;padding:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.nav{display:flex;gap:8px;align-items:center;margin:8px 0}
+.nav input[type=date]{flex:1;min-width:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal .dow{font-size:11px;color:var(--mut);padding:2px 0}
+.cal button{border:1px solid transparent;background:transparent;border-radius:9px;padding:6px 0;min-height:42px;color:var(--ink)}
+.cal button small{display:block;font-size:10px;color:var(--pri);min-height:12px;font-weight:700}
+.cal button.today{border-color:var(--pri)}
+.cal button.sel{background:var(--pri);color:#fff}
+.cal button.sel small{color:#fff}
+.cal button.off{opacity:.3}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:600;text-transform:capitalize}
+.day-title{font-weight:700;text-transform:capitalize;margin:14px 2px 4px}
+.slot{display:flex;gap:10px;align-items:stretch;margin:6px 0}
+.slot .t{width:52px;flex:none;font-weight:700;color:var(--mut);padding-top:10px;font-variant-numeric:tabular-nums}
+.slot .b{flex:1;min-width:0}
+.free{display:block;width:100%;text-align:left;border:1.5px dashed var(--line);background:transparent;color:var(--mut);border-radius:12px;padding:10px 12px}
+.busy{border:1px solid var(--line);background:#f1ebe8;color:var(--mut);border-radius:12px;padding:10px 12px;font-size:13px}
+.appt{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.appt.compareceu{border-left-color:var(--ok)}
+.appt.faltou{border-left-color:var(--bad)}
+.appt.cancelado{border-left-color:#bbb;opacity:.6}
+.appt .n{font-weight:700}
+.appt .s{color:var(--mut);font-size:13px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--bluebg);color:var(--blue)}
+.chip.compareceu{background:var(--okbg);color:var(--ok)}
+.chip.faltou{background:var(--badbg);color:var(--bad)}
+.chip.cancelado{background:#eee;color:#777}
+.chip.warn{background:var(--warnbg);color:var(--warn)}
+.chip.pri{background:var(--pri2);color:var(--pri)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;margin:8px 0}
+label.f>span{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+input[type=checkbox]{width:auto}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0}
+.chk input{margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar>div{display:flex;width:100%;max-width:720px}
+.tabbar button{flex:1;border:none;background:transparent;padding:8px 2px 7px;color:var(--mut);font-size:11px}
+.tabbar button span{display:block;font-size:20px;line-height:1.1}
+.tabbar button.on{color:var(--pri);font-weight:700}
+#modal{position:fixed;inset:0;z-index:20}
+#modal[hidden]{display:none}
+.mback{position:absolute;inset:0;background:rgba(40,25,25,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;max-height:93vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:14px 14px 28px}
+.sheet h2{margin:0 0 6px;font-size:18px}
+.sheet h3{margin:16px 0 4px;font-size:14px;color:var(--pri);text-transform:uppercase;letter-spacing:.04em}
+.msg{background:var(--badbg);color:var(--bad);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:20px}
+.kpi span{font-size:12px;color:var(--mut)}
+.kpi.good b{color:var(--ok)}.kpi.bad b{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-size:11px;color:var(--mut);font-weight:600}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px}
+.seg button.on{background:var(--pri2);border-color:var(--pri);color:var(--pri);font-weight:700}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.li .l{min-width:0}
+.li .n{font-weight:700}
+.li .s{font-size:13px;color:var(--mut)}
+.price{font-weight:700;white-space:nowrap}
+.pbox{background:var(--pri2);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px}
+.pbox div{display:flex;justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#2d2523;color:#fff;border-radius:20px;padding:8px 16px;font-size:13px;z-index:40;display:none}
+a{color:var(--pri)}
+.note{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div id="modal" hidden></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => (Number(n) || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const toMin = t => { const [h, m] = String(t || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
+const fromMin = n => pad(Math.floor(n / 60)) + ':' + pad(n % 60);
+const brDate = s => s ? s.split('-').reverse().join('/') : '';
+const fmtDay = s => parseISO(s).toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
+const STATUS = {agendado:'Agendado', compareceu:'Compareceu', faltou:'Faltou', cancelado:'Cancelado'};
+
+let db = null;
+const S = {clients:[], appts:[], procs:[], products:[], expenses:[], cfg:{start:'08:00', end:'18:00', step:60, margin:40, tax:0, monthlyAppts:60}};
+const today = new Date();
+const UI = {tab:'agenda', day:iso(today), calMonth:iso(today).slice(0, 7), price:'procs', clientQ:'', dashMonth:iso(today).slice(0, 7), loaded:{}, err:null, pending:null, timeout:false};
+
+/* ---------- toast / modal ---------- */
+let toastT;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 2600); }
+function openModal(html){ $('#modal').innerHTML = '<div class="mback" data-a="closeModal"></div><div class="sheet">' + html + '</div>'; $('#modal').hidden = false; }
+function closeModal(){ $('#modal').hidden = true; $('#modal').innerHTML = ''; }
+function modalMsg(m){ const el = $('#modal .msg'); if (el) { el.textContent = m; el.hidden = false; el.scrollIntoView({block:'nearest'}); } else toast(m); }
+
+/* ---------- form helpers ---------- */
+const fld = (label, name, val, type = 'text', extra = '') => `<label class="f"><span>${label}</span><input type="${type}" name="${name}" value="${esc(val)}" ${extra}></label>`;
+const txt = (label, name, val, rows = 2) => `<label class="f"><span>${label}</span><textarea name="${name}" rows="${rows}">${esc(val)}</textarea></label>`;
+const sel = (label, name, val, opts) => `<label class="f"><span>${label}</span><select name="${name}">${opts.map(o => { const v = typeof o === 'string' ? o : o.v, l = typeof o === 'string' ? (o || '—') : o.l; return `<option value="${esc(v)}"${String(v) === String(val) ? ' selected' : ''}>${esc(l)}</option>`; }).join('')}</select></label>`;
+const chk = (label, name, on) => `<label class="chk"><input type="checkbox" name="${name}"${on ? ' checked' : ''}> ${label}</label>`;
+const SN = ['', 'Sim', 'Não'];
+
+/* ---------- calculations ---------- */
+const cpu = p => num(p.price) / Math.max(1, num(p.uses) || 1);
+const procVar = pr => (pr.items || []).reduce((s, it) => { const p = S.products.find(x => x.id === it.pid); return s + (p ? cpu(p) * num(it.qty) : 0); }, 0) + num(pr.extra);
+const recurring = () => S.expenses.filter(e => e.kind !== 'avulso').reduce((s, e) => s + num(e.value), 0);
+const monthExpenses = ym => recurring() + S.expenses.filter(e => e.kind === 'avulso' && e.month === ym).reduce((s, e) => s + num(e.value), 0);
+const fixedPerAppt = () => recurring() / Math.max(1, num(S.cfg.monthlyAppts) || 1);
+function pricing(pr){
+  const v = procVar(pr), f = fixedPerAppt(), total = v + f, tax = num(S.cfg.tax) / 100, mg = num(S.cfg.margin) / 100;
+  const minP = (1 - tax) > 0.05 ? total / (1 - tax) : 0;
+  const den = 1 - tax - mg;
+  const sug = den > 0.05 ? total / den : 0;
+  const price = num(pr.price);
+  const real = price > 0 ? (price - price * tax - total) / price : 0;
+  return {v, f, total, minP, sug, price, real};
+}
+const clientStats = id => { const a = S.appts.filter(x => x.clientId === id); return {came:a.filter(x => x.status === 'compareceu').length, missed:a.filter(x => x.status === 'faltou').length, next:a.filter(x => x.status === 'agendado' && x.date >= iso(new Date())).length}; };
+const clientName = id => { const c = S.clients.find(x => x.id === id); return c ? c.nome : '(cliente removido)'; };
+const procName = id => { const p = S.procs.find(x => x.id === id); return p ? p.nome : '(procedimento removido)'; };
+function conflict(a, exId){ const s = toMin(a.time), e = s + a.dur; return S.appts.find(x => x.id !== exId && x.date === a.date && x.status !== 'cancelado' && toMin(x.time) < e && toMin(x.time) + num(x.dur) > s); }
+
+/* ---------- views ---------- */
+function viewAgenda(){
+  const day = UI.day, list = S.appts.filter(a => a.date === day).sort((a, b) => toMin(a.time) - toMin(b.time));
+  const step = Math.max(15, num(S.cfg.step) || 60), st = toMin(S.cfg.start), en = toMin(S.cfg.end);
+  const times = new Set(); for (let t = st; t < en; t += step) times.add(fromMin(t));
+  list.forEach(a => times.add(a.time));
+  const sorted = [...times].sort((a, b) => toMin(a) - toMin(b));
+  let rows = '';
+  for (const t of sorted){
+    const here = list.filter(a => a.time === t), active = here.filter(a => a.status !== 'cancelado');
+    const covered = list.some(a => a.status !== 'cancelado' && toMin(a.time) < toMin(t) && toMin(a.time) + num(a.dur) > toMin(t));
+    let b = here.map(apptCard).join('');
+    if (!active.length) b += covered ? '<div class="busy">em atendimento</div>' : `<button class="free" data-a="newAppt" data-t="${t}">＋ Livre — toque para agendar</button>`;
+    rows += `<div class="slot"><div class="t">${t}</div><div class="b">${b}</div></div>`;
+  }
+  const dateObj = parseISO(day);
+  return `<div class="nav"><button class="btn" data-a="prevDay">‹</button><input type="date" name="dayPick" value="${day}"><button class="btn" data-a="nextDay">›</button><button class="btn" data-a="today">Hoje</button></div>
+  ${calendar()}
+  <div class="day-title">${esc(fmtDay(day))} ${dateObj.getDay() === 0 ? '<span class="chip warn">domingo</span>' : ''}</div>
+  ${rows}
+  <p class="note">Horários a cada ${step === 60 ? '1h' : step === 90 ? '1h30' : step + ' min'} (das ${S.cfg.start} às ${S.cfg.end}). Ajuste em ⚙. Para um horário fora da grade, toque em qualquer horário livre e digite a hora.</p>`;
+}
+function apptCard(a){
+  const c = S.clients.find(x => x.id === a.clientId), end = fromMin(toMin(a.time) + num(a.dur));
+  const wa = c && c.tel ? waLink(c, a) : '';
+  return `<div class="appt ${esc(a.status)}"><div class="li"><div class="l"><div class="n">${esc(clientName(a.clientId))}</div><div class="s">${esc(a.time)}–${end} · ${esc(procName(a.procId))}</div></div><div style="text-align:right"><span class="chip ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span><div class="price">${num(a.price) ? brl(a.price) : ''}</div></div></div>
+  ${a.notes ? `<div class="s" style="margin-top:4px">${esc(a.notes)}</div>` : ''}
+  <div class="actions"><button class="btn sm ok" data-a="setStatus" data-id="${a.id}" data-s="compareceu">✓ Veio</button><button class="btn sm no" data-a="setStatus" data-id="${a.id}" data-s="faltou">✗ Faltou</button><button class="btn sm" data-a="editAppt" data-id="${a.id}">Editar</button>${wa ? `<a class="btn sm" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>` : ''}</div></div>`;
+}
+function waLink(c, a){
+  let d = String(c.tel).replace(/\D/g, ''); if (!d) return '';
+  if (d.length <= 11) d = '55' + d;
+  const msg = `Olá, ${(c.nome || '').split(' ')[0]}! Confirmando seu horário no dia ${brDate(a.date)} às ${a.time}. Tudo certo?`;
+  return 'https://wa.me/' + d + '?text=' + encodeURIComponent(msg);
+}
+function calendar(){
+  const [y, m] = UI.calMonth.split('-').map(Number), first = new Date(y, m - 1, 1), n = new Date(y, m, 0).getDate();
+  const counts = {}; S.appts.forEach(a => { if (a.status !== 'cancelado' && a.date.startsWith(UI.calMonth)) counts[a.date] = (counts[a.date] || 0) + 1; });
+  let h = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(d => `<div class="dow">${d}</div>`).join('');
+  for (let i = 0; i < first.getDay(); i++) h += '<div></div>';
+  const td = iso(new Date());
+  for (let d = 1; d <= n; d++){
+    const ds = `${y}-${pad(m)}-${pad(d)}`;
+    h += `<button data-a="pickDay" data-d="${ds}" class="${ds === td ? 'today ' : ''}${ds === UI.day ? 'sel ' : ''}${ds < td ? 'off' : ''}">${d}<small>${counts[ds] || ''}</small></button>`;
+  }
+  const label = first.toLocaleDateString('pt-BR', {month:'long', year:'numeric'});
+  return `<div class="card"><div class="calhead"><button class="btn sm" data-a="calPrev">‹</button><span>${esc(label)}</span><button class="btn sm" data-a="calNext">›</button></div><div class="cal">${h}</div><p class="note" style="margin:6px 0 0">O número abaixo do dia = atendimentos marcados.</p></div>`;
+}
+
+function clientListHTML(){
+  const q = UI.clientQ.trim().toLowerCase();
+  const list = S.clients.filter(c => !q || (c.nome || '').toLowerCase().includes(q) || String(c.tel || '').includes(q)).sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  if (!list.length) return `<div class="empty">${S.clients.length ? 'Nenhum cliente encontrado.' : 'Nenhum cliente ainda. Toque em “＋ Novo cliente”.'}</div>`;
+  return list.map(c => { const s = clientStats(c.id); return `<div class="card" data-a="editClient" data-id="${c.id}" style="cursor:pointer"><div class="li"><div class="l"><div class="n">${esc(c.nome)}</div><div class="s">${esc(c.tel || 'sem telefone')}${c.indicou ? ' · indicação: ' + esc(c.indicou) : ''}</div></div><div style="text-align:right">${c.primeira ? '<span class="chip pri">1ª vez</span> ' : ''}<div class="s">✓ ${s.came} · ✗ ${s.missed}${s.next ? ' · 📅 ' + s.next : ''}</div></div></div></div>`; }).join('');
+}
+function viewClients(){
+  return `<div class="nav"><input type="search" id="cq" placeholder="Buscar por nome ou telefone" value="${esc(UI.clientQ)}"><button class="btn pri" data-a="newClient" style="white-space:nowrap">＋ Novo cliente</button></div><div id="clist">${clientListHTML()}</div>`;
+}
+
+function viewPrices(){
+  const seg = `<div class="seg"><button class="${UI.price === 'procs' ? 'on' : ''}" data-a="priceTab" data-t="procs">Procedimentos</button><button class="${UI.price === 'products' ? 'on' : ''}" data-a="priceTab" data-t="products">Produtos</button></div>`;
+  if (UI.price === 'products'){
+    const l = [...S.products].sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+    return seg + `<button class="btn pri" data-a="newProd" style="width:100%">＋ Novo produto</button>` + (l.length ? l.map(p => `<div class="card" data-a="editProd" data-id="${p.id}" style="cursor:pointer"><div class="li"><div class="l"><div class="n">${esc(p.nome)}</div><div class="s">${brl(p.price)} · rende ${esc(p.uses || 1)} atendimento(s)</div></div><div style="text-align:right"><div class="price">${brl(cpu(p))}</div><div class="s">por atendimento</div></div></div></div>`).join('') : '<div class="empty">Cadastre os produtos que você usa (com o preço que pagou) para calcular o custo de cada atendimento.</div>');
+  }
+  const l = [...S.procs].sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  return seg + `<button class="btn pri" data-a="newProc" style="width:100%">＋ Novo procedimento</button>` + (l.length ? l.map(pr => { const p = pricing(pr); return `<div class="card" data-a="editProc" data-id="${pr.id}" style="cursor:pointer"><div class="li"><div class="l"><div class="n">${esc(pr.nome)}</div><div class="s">${esc(pr.dur || 60)} min</div></div><div class="price">${pr.price ? brl(pr.price) : '<span class="chip warn">sem preço</span>'}</div></div>
+    <div class="pbox"><div><span>Custo dos produtos</span><b>${brl(p.v)}</b></div><div><span>Custo fixo por atendimento</span><b>${brl(p.f)}</b></div><div><span>Preço mínimo (sem lucro)</span><b>${brl(p.minP)}</b></div><div><span>Preço sugerido (${num(S.cfg.margin)}% de margem)</span><b>${brl(p.sug)}</b></div>${p.price ? `<div><span>Margem real com seu preço</span><b style="color:${p.real >= 0 ? 'var(--ok)' : 'var(--bad)'}">${(p.real * 100).toFixed(0)}%</b></div>` : ''}</div></div>`; }).join('') : '<div class="empty">Cadastre seus procedimentos e valores.</div>');
+}
+
+function viewCosts(){
+  const ym = UI.dashMonth;
+  const l = [...S.expenses].sort((a, b) => (a.kind === 'avulso') - (b.kind === 'avulso') || (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  return `<div class="kpis"><div class="kpi"><b>${brl(recurring())}</b><span>Custos fixos mensais</span></div><div class="kpi"><b>${brl(fixedPerAppt())}</b><span>por atendimento (${num(S.cfg.monthlyAppts)}/mês)</span></div></div>
+  <button class="btn pri" data-a="newExp" style="width:100%;margin-top:10px">＋ Novo custo (aluguel, luz, etc.)</button>
+  ${l.length ? l.map(e => `<div class="card" data-a="editExp" data-id="${e.id}" style="cursor:pointer"><div class="li"><div class="l"><div class="n">${esc(e.nome)}</div><div class="s">${esc(e.cat || '')} · ${e.kind === 'avulso' ? 'avulso em ' + esc(e.month || '') : 'todo mês'}</div></div><div class="price">${brl(e.value)}</div></div></div>`).join('') : '<div class="empty">Cadastre aluguel, energia, internet, marketing etc. para saber quanto custa rodar a clínica.</div>'}`;
+}
+
+function viewDash(){
+  const ym = UI.dashMonth, ap = S.appts.filter(a => a.date.startsWith(ym));
+  const done = ap.filter(a => a.status === 'compareceu'), miss = ap.filter(a => a.status === 'faltou'), canc = ap.filter(a => a.status === 'cancelado'), sch = ap.filter(a => a.status === 'agendado');
+  const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+  const rev = sum(done, a => num(a.price)), fc = sum(sch, a => num(a.price));
+  const varc = sum(done, a => { const pr = S.procs.find(p => p.id === a.procId); return pr ? procVar(pr) : 0; });
+  const taxc = rev * num(S.cfg.tax) / 100, fixed = monthExpenses(ym), profit = rev - taxc - varc - fixed;
+  const tk = done.length ? rev / done.length : 0, contrib = done.length ? tk * (1 - num(S.cfg.tax) / 100) - varc / done.length : 0;
+  const be = contrib > 0 ? Math.ceil(fixed / contrib) : null;
+  const rate = (done.length + miss.length) ? (miss.length / (done.length + miss.length) * 100) : 0;
+  const byProc = {}; done.forEach(a => { const k = procName(a.procId); byProc[k] = byProc[k] || {n:0, r:0}; byProc[k].n++; byProc[k].r += num(a.price); });
+  const ind = {}; S.clients.forEach(c => { if (c.indicou) { const k = c.indicou.trim(); ind[k] = (ind[k] || 0) + 1; } });
+  const indL = Object.entries(ind).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  return `<label class="f"><span>Mês</span><input type="month" name="dashMonth" value="${ym}"></label>
+  <div class="kpis">
+  <div class="kpi"><b>${brl(rev)}</b><span>Receita (atendimentos realizados)</span></div>
+  <div class="kpi ${profit >= 0 ? 'good' : 'bad'}"><b>${brl(profit)}</b><span>Lucro do mês</span></div>
+  <div class="kpi"><b>${brl(fixed)}</b><span>Custos fixos</span></div>
+  <div class="kpi"><b>${brl(varc + taxc)}</b><span>Produtos${num(S.cfg.tax) ? ' + taxas' : ''}</span></div>
+  <div class="kpi"><b>${done.length}</b><span>Compareceram</span></div>
+  <div class="kpi"><b>${miss.length} <small style="font-size:13px;color:var(--mut)">(${rate.toFixed(0)}%)</small></b><span>Faltas</span></div>
+  <div class="kpi"><b>${brl(tk)}</b><span>Ticket médio</span></div>
+  <div class="kpi"><b>${be == null ? '—' : be}</b><span>Atendimentos p/ cobrir os custos fixos</span></div>
+  <div class="kpi"><b>${sch.length}</b><span>Ainda agendados (${brl(fc)} previstos)</span></div>
+  <div class="kpi"><b>${canc.length}</b><span>Cancelados</span></div></div>
+  <div class="card"><b>Por procedimento</b>${Object.keys(byProc).length ? `<table><tr><th>Procedimento</th><th>Qtd</th><th>Receita</th></tr>${Object.entries(byProc).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${brl(v.r)}</td></tr>`).join('')}</table>` : '<p class="note">Marque os atendimentos como “✓ Veio” na agenda para aparecerem aqui.</p>'}</div>
+  <div class="card"><b>Quem mais indica</b>${indL.length ? `<table>${indL.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v} cliente(s)</td></tr>`).join('')}</table>` : '<p class="note">Preencha “quem indicou” no cadastro.</p>'}</div>
+  <p class="note">Receita = soma dos valores dos atendimentos marcados como “Compareceu”. Custo de produtos usa o cadastro de Produtos/Procedimentos.</p>`;
+}
+
+/* ---------- main render ---------- */
+function render(){
+  if (!auth || !auth.currentUser) return;
+  const loadedAll = ['clients', 'appts', 'procs', 'products', 'expenses', 'config'].every(k => UI.loaded[k]);
+  let body;
+  if (!db) body = '<div class="empty">Carregando…</div>';
+  else if (UI.err) body = '<div class="empty">Sem permissão ou erro ao carregar os dados (' + esc(UI.err) + '). Saia e entre com o e-mail autorizado.</div>';
+  else if (!loadedAll && !UI.timeout) body = '<div class="empty">Carregando…</div>';
+  else body = ({agenda:viewAgenda, clients:viewClients, prices:viewPrices, costs:viewCosts, dash:viewDash})[UI.tab]() + (!loadedAll ? '<p class="note">Conexão lenta — os dados podem estar desatualizados.</p>' : '');
+  const titles = {agenda:'Agenda', clients:'Clientes', prices:'Preços', costs:'Custos', dash:'Painel'};
+  const tabs = [['agenda', '📅', 'Agenda'], ['clients', '👤', 'Clientes'], ['prices', '💲', 'Preços'], ['costs', '🧾', 'Custos'], ['dash', '📊', 'Painel']];
+  const active = document.activeElement && document.activeElement.id === 'cq';
+  $('#app').innerHTML = `<header><h1>${titles[UI.tab]}<small>Bruna Barbosa · Estética Facial</small></h1><button class="icon" data-a="settings" aria-label="Ajustes">⚙️</button></header>${body}
+  <nav class="tabbar"><div>${tabs.map(t => `<button class="${UI.tab === t[0] ? 'on' : ''}" data-a="tab" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div></nav>`;
+  if (active){ const q = $('#cq'); if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
+}
+
+/* ---------- modals ---------- */
+function openAppt(d){
+  const isNew = !d.id;
+  const cl = [...S.clients].sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  const pr = [...S.procs].sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  openModal(`<h2>${isNew ? 'Novo agendamento' : 'Editar agendamento'}</h2><div class="msg" hidden></div>
+  <form data-f="appt" data-id="${esc(d.id || '')}" onsubmit="return false">
+  ${sel('Cliente', 'clientId', d.clientId || '', [{v:'', l:'Selecione…'}, ...cl.map(c => ({v:c.id, l:c.nome + (c.tel ? ' · ' + c.tel : '')}))])}
+  <button type="button" class="btn sm" data-a="newClientFromAppt">＋ Cadastrar novo cliente</button>
+  ${sel('Procedimento', 'procId', d.procId || '', [{v:'', l:'Selecione…'}, ...pr.map(p => ({v:p.id, l:p.nome + (p.price ? ' — ' + brl(p.price) : '')}))])}
+  <div class="row">${fld('Data', 'date', d.date, 'date')}${fld('Hora', 'time', d.time, 'time')}</div>
+  <div class="row">${fld('Duração (min)', 'dur', d.dur, 'number', 'min="15" step="15" inputmode="numeric"')}${fld('Valor (R$)', 'price', d.price, 'number', 'min="0" step="0.01" inputmode="decimal"')}</div>
+  ${sel('Situação', 'status', d.status || 'agendado', Object.keys(STATUS).map(k => ({v:k, l:STATUS[k]})))}
+  ${txt('Observações do atendimento (produtos usados, evolução…)', 'notes', d.notes, 3)}
+  <div class="actions" style="margin-top:12px"><button class="btn pri" data-a="saveAppt" style="flex:1">Salvar</button><button class="btn" data-a="closeModal">Fechar</button>${isNew ? '' : '<button class="btn danger" data-a="delAppt" data-id="' + esc(d.id) + '">Excluir</button>'}</div></form>`);
+}
+function apptDraft(el){
+  const f = el.closest('form'), g = n => f.elements[n].value;
+  return {id:f.dataset.id || undefined, clientId:g('clientId'), procId:g('procId'), date:g('date'), time:g('time'), dur:g('dur'), price:g('price'), status:g('status'), notes:g('notes')};
+}
+const ANA_DOENCAS = ['Acne', 'Rosácea', 'Melasma / manchas', 'Dermatite', 'Psoríase', 'Vitiligo'];
+function openClient(c){
+  const a = c.ana || {}, isNew = !c.id, hist = isNew ? [] : S.appts.filter(x => x.clientId === c.id).sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time));
+  const st = isNew ? {came:0, missed:0} : clientStats(c.id), dis = a.doencas || [];
+  openModal(`<h2>${isNew ? 'Novo cliente' : esc(c.nome)}</h2><div class="msg" hidden></div>
+  ${isNew ? '' : `<div class="kpis" style="margin:8px 0"><div class="kpi"><b>${st.came}</b><span>vezes que veio</span></div><div class="kpi"><b>${st.missed}</b><span>vezes que faltou</span></div></div>`}
+  <form data-f="client" data-id="${esc(c.id || '')}" onsubmit="return false">
+  <h3>Cadastro</h3>
+  ${fld('Nome completo', 'nome', c.nome)}
+  <div class="row">${fld('Telefone / WhatsApp', 'tel', c.tel, 'tel', 'inputmode="tel"')}${fld('Data de nascimento', 'nasc', c.nasc, 'date')}</div>
+  ${fld('E-mail', 'email', c.email, 'email')}
+  ${fld('Endereço', 'end', c.end)}
+  ${chk('Primeira vez que vem fazer atendimento comigo', 'primeira', c.primeira)}
+  ${fld('Quem indicou', 'indicou', c.indicou)}
+  <h3>Anamnese facial</h3>
+  ${txt('Queixa principal / objetivo', 'a_queixa', a.queixa)}
+  <div class="row">${sel('Tipo de pele', 'a_pele', a.pele, ['', 'Normal', 'Seca', 'Oleosa', 'Mista', 'Sensível'])}${sel('Fototipo (Fitzpatrick)', 'a_foto', a.foto, ['', 'I', 'II', 'III', 'IV', 'V', 'VI'])}</div>
+  ${txt('Rotina de cuidados em casa (produtos, frequência)', 'a_rotina', a.rotina)}
+  <div class="row">${sel('Usa protetor solar diário?', 'a_fps', a.fps, ['', 'Sim', 'Às vezes', 'Não'])}${sel('Usa ácidos / retinoides?', 'a_acidos', a.acidos, SN)}</div>
+  <div class="row">${sel('Tomou isotretinoína (últimos 6 meses)?', 'a_isot', a.isot, SN)}${sel('Exposição solar / bronzeamento recente?', 'a_sol', a.sol, SN)}</div>
+  ${txt('Medicamentos em uso (inclui anticoncepcional / hormônios)', 'a_meds', a.meds)}
+  ${txt('Alergias (cosméticos, medicamentos, látex…)', 'a_alergias', a.alergias)}
+  <div class="row">${sel('Gestante ou lactante?', 'a_gest', a.gest, SN)}${sel('Herpes labial?', 'a_herpes', a.herpes, SN)}</div>
+  ${sel('Cicatrização / tendência a queloide', 'a_cicat', a.cicat, ['', 'Normal', 'Lenta', 'Queloide / hipertrófica'])}
+  <label class="f"><span>Condições de pele</span></label><div class="checks">${ANA_DOENCAS.map(d => `<label class="chk"><input type="checkbox" name="a_doencas" value="${esc(d)}"${dis.includes(d) ? ' checked' : ''}> ${esc(d)}</label>`).join('')}</div>
+  ${txt('Procedimentos estéticos anteriores (peeling, laser, preenchimento, botox…)', 'a_previos', a.previos)}
+  ${txt('Hábitos (tabagismo, água, sono, alimentação)', 'a_habitos', a.habitos)}
+  <h3>Brow Lamination / Hydra Gloss</h3>
+  ${sel('Alergia a tintura / químicos de sobrancelha?', 'a_tint', a.tint, ['', 'Sim', 'Não', 'Nunca testou'])}
+  ${sel('Olhos sensíveis / lente de contato / cirurgia ocular recente?', 'a_olhos', a.olhos, SN)}
+  ${sel('Preenchimento ou botox recente (face/lábios)?', 'a_fill', a.fill, SN)}
+  ${txt('Observações gerais', 'a_obs', a.obs, 3)}
+  ${chk('Cliente leu e assinou o termo de consentimento', 'a_termo', a.termo)}
+  ${fld('Data do termo', 'a_termodata', a.termodata, 'date')}
+  <div class="actions" style="margin-top:12px"><button class="btn pri" data-a="saveClient" style="flex:1">Salvar</button><button class="btn" data-a="closeModal">Fechar</button>${isNew ? '' : '<button class="btn danger" data-a="delClient" data-id="' + esc(c.id) + '">Excluir</button>'}</div>
+  ${isNew ? '' : `<button type="button" class="btn" data-a="apptForClient" data-id="${esc(c.id)}" style="width:100%;margin-top:8px">📅 Agendar para este cliente</button>`}
+  </form>
+  ${hist.length ? `<h3>Histórico</h3>${hist.map(h => `<div class="card"><div class="li"><div class="l"><div class="n">${brDate(h.date)} ${esc(h.time)}</div><div class="s">${esc(procName(h.procId))}</div></div><span class="chip ${esc(h.status)}">${esc(STATUS[h.status] || h.status)}</span></div>${h.notes ? `<div class="s">${esc(h.notes)}</div>` : ''}</div>`).join('')}` : ''}`);
+}
+function openProc(p){
+  const isNew = !p.id, items = p.items || [];
+  const prods = [...S.products].sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  openModal(`<h2>${isNew ? 'Novo procedimento' : 'Editar procedimento'}</h2><div class="msg" hidden></div>
+  <form data-f="proc" data-id="${esc(p.id || '')}" onsubmit="return false">
+  ${fld('Nome', 'nome', p.nome)}
+  <div class="row">${fld('Preço cobrado (R$)', 'price', p.price, 'number', 'min="0" step="0.01" inputmode="decimal"')}${fld('Duração (min)', 'dur', p.dur || 60, 'number', 'min="15" step="15" inputmode="numeric"')}</div>
+  ${fld('Outros custos por atendimento (descartáveis, luvas… R$)', 'extra', p.extra, 'number', 'min="0" step="0.01" inputmode="decimal"')}
+  <h3>Produtos usados por atendimento</h3>
+  ${prods.length ? prods.map(pd => { const it = items.find(i => i.pid === pd.id); return `<div class="li" style="margin:6px 0"><label class="chk" style="flex:1"><input type="checkbox" name="use_${esc(pd.id)}"${it ? ' checked' : ''}> ${esc(pd.nome)} <span class="note">(${brl(cpu(pd))}/uso)</span></label><input type="number" name="qty_${esc(pd.id)}" value="${it ? esc(it.qty) : 1}" min="0" step="0.1" style="width:76px" inputmode="decimal"></div>`; }).join('') + '<p class="note">O número ao lado = quantos “usos” de cada produto vão em um atendimento (1 = uma dose).</p>' : '<p class="note">Cadastre produtos na aba Preços › Produtos para somar o custo aqui.</p>'}
+  <div class="actions" style="margin-top:12px"><button class="btn pri" data-a="saveProc" style="flex:1">Salvar</button><button class="btn" data-a="closeModal">Fechar</button>${isNew ? '' : '<button class="btn danger" data-a="delProc" data-id="' + esc(p.id) + '">Excluir</button>'}</div></form>`);
+}
+function openProd(p){
+  const isNew = !p.id;
+  openModal(`<h2>${isNew ? 'Novo produto' : 'Editar produto'}</h2><div class="msg" hidden></div>
+  <form data-f="prod" data-id="${esc(p.id || '')}" onsubmit="return false">
+  ${fld('Nome do produto', 'nome', p.nome)}
+  <div class="row">${fld('Preço pago (R$)', 'price', p.price, 'number', 'min="0" step="0.01" inputmode="decimal"')}${fld('Rende quantos atendimentos?', 'uses', p.uses || 1, 'number', 'min="1" step="1" inputmode="numeric"')}</div>
+  ${fld('Fornecedor / observação', 'obs', p.obs)}
+  <div class="actions" style="margin-top:12px"><button class="btn pri" data-a="saveProd" style="flex:1">Salvar</button><button class="btn" data-a="closeModal">Fechar</button>${isNew ? '' : '<button class="btn danger" data-a="delProd" data-id="' + esc(p.id) + '">Excluir</button>'}</div></form>`);
+}
+const EXP_CATS = ['Aluguel', 'Energia', 'Água', 'Internet / telefone', 'Marketing', 'Contador / taxas', 'Equipamentos', 'Limpeza', 'Outros'];
+function openExp(e){
+  const isNew = !e.id;
+  openModal(`<h2>${isNew ? 'Novo custo' : 'Editar custo'}</h2><div class="msg" hidden></div>
+  <form data-f="exp" data-id="${esc(e.id || '')}" onsubmit="return false">
+  ${fld('Descrição', 'nome', e.nome)}
+  ${sel('Categoria', 'cat', e.cat || 'Outros', EXP_CATS)}
+  ${fld('Valor (R$)', 'value', e.value, 'number', 'min="0" step="0.01" inputmode="decimal"')}
+  ${sel('Frequência', 'kind', e.kind || 'mensal', [{v:'mensal', l:'Todo mês (fixo)'}, {v:'avulso', l:'Avulso (só em um mês)'}])}
+  ${fld('Mês (só para avulso)', 'month', e.month || UI.dashMonth, 'month')}
+  <div class="actions" style="margin-top:12px"><button class="btn pri" data-a="saveExp" style="flex:1">Salvar</button><button class="btn" data-a="closeModal">Fechar</button>${isNew ? '' : '<button class="btn danger" data-a="delExp" data-id="' + esc(e.id) + '">Excluir</button>'}</div></form>`);
+}
+function openSettings(){
+  const c = S.cfg;
+  openModal(`<h2>Ajustes</h2><div class="msg" hidden></div>
+  <form data-f="cfg" onsubmit="return false">
+  <h3>Agenda</h3>
+  <div class="row">${fld('Início do expediente', 'start', c.start, 'time')}${fld('Fim do expediente', 'end', c.end, 'time')}</div>
+  ${sel('Intervalo entre horários', 'step', c.step, [{v:60, l:'1 hora'}, {v:90, l:'1 hora e 30'}, {v:30, l:'30 minutos'}, {v:45, l:'45 minutos'}, {v:120, l:'2 horas'}])}
+  <h3>Precificação</h3>
+  ${fld('Atendimentos esperados por mês', 'monthlyAppts', c.monthlyAppts, 'number', 'min="1" step="1" inputmode="numeric"')}
+  ${fld('Margem de lucro desejada (%)', 'margin', c.margin, 'number', 'min="0" max="90" step="1" inputmode="decimal"')}
+  ${fld('Taxa de cartão / impostos sobre a receita (%)', 'tax', c.tax, 'number', 'min="0" max="50" step="0.1" inputmode="decimal"')}
+  <div class="actions" style="margin-top:12px"><button class="btn pri" data-a="saveCfg" style="flex:1">Salvar</button><button class="btn" data-a="closeModal">Fechar</button></div></form>
+  <h3>Conta</h3><p class="note">Conectado como ${esc(auth && auth.currentUser ? auth.currentUser.email : '')}</p><div class="actions"><button class="btn danger" data-a="logout">Sair do sistema</button><a class="btn" href="index.html" style="text-decoration:none">Ver o site</a></div>`);
+}
+
+/* ---------- writes ---------- */
+async function writeDoc(coll, id, data){
+  const ref = id ? db.collection(coll).doc(id) : db.collection(coll).doc();
+  await ref.set(data); return ref.id;
+}
+async function delDoc(coll, id){ await db.collection(coll).doc(id).delete(); }
+const armed = new Set();
+function confirmTwice(el){ const k = el.dataset.a + el.dataset.id; if (!armed.has(k)){ armed.add(k); const o = el.textContent; el.textContent = 'Toque de novo para excluir'; setTimeout(() => { armed.delete(k); el.textContent = o; }, 3500); return false; } armed.delete(k); return true; }
+
+const actions = {
+  closeModal(){ UI.pending = null; closeModal(); },
+  tab(d){ UI.tab = d.t; render(); window.scrollTo(0, 0); },
+  prevDay(){ shiftDay(-1); }, nextDay(){ shiftDay(1); },
+  today(){ UI.day = iso(new Date()); UI.calMonth = UI.day.slice(0, 7); render(); },
+  pickDay(d){ UI.day = d.d; render(); },
+  calPrev(){ shiftMonth(-1); }, calNext(){ shiftMonth(1); },
+  priceTab(d){ UI.price = d.t; render(); },
+  newAppt(d){ const pr = S.procs[0]; openAppt({date:UI.day, time:d.t || S.cfg.start, dur:Math.max(15, num(S.cfg.step) || 60), status:'agendado'}); },
+  editAppt(d){ const a = S.appts.find(x => x.id === d.id); if (a) openAppt(a); },
+  async setStatus(d){ const a = S.appts.find(x => x.id === d.id); if (!a) return; try { await db.collection('appts').doc(d.id).update({status:d.s}); toast(STATUS[d.s]); } catch (e){ toast('Erro ao salvar'); } },
+  async saveAppt(d, el){
+    const x = apptDraft(el);
+    if (!x.clientId) return modalMsg('Selecione o cliente.');
+    if (!x.procId) return modalMsg('Selecione o procedimento.');
+    if (!x.date || !x.time) return modalMsg('Informe data e hora.');
+    const rec = {clientId:x.clientId, procId:x.procId, date:x.date, time:x.time, dur:Math.max(15, num(x.dur) || 60), price:num(x.price), status:x.status || 'agendado', notes:x.notes.trim()};
+    const c = conflict(rec, x.id); if (c && rec.status !== 'cancelado') return modalMsg('Esse horário já está ocupado por ' + clientName(c.clientId) + ' (' + c.time + ').');
+    try { await writeDoc('appts', x.id, rec); closeModal(); UI.day = rec.date; UI.calMonth = rec.date.slice(0, 7); render(); toast('Agendamento salvo'); } catch (e){ modalMsg('Não consegui salvar. Tente de novo.'); }
+  },
+  async delAppt(d, el){ if (!confirmTwice(el)) return; try { await delDoc('appts', d.id); closeModal(); toast('Excluído'); } catch (e){ modalMsg('Erro ao excluir.'); } },
+  newClient(){ openClient({}); },
+  editClient(d){ const c = S.clients.find(x => x.id === d.id); if (c) openClient(c); },
+  newClientFromAppt(d, el){ UI.pending = apptDraft(el); openClient({}); },
+  apptForClient(d){ closeModal(); openAppt({clientId:d.id, date:UI.day, time:S.cfg.start, dur:60, status:'agendado'}); },
+  async saveClient(d, el){
+    const f = el.closest('form'), g = n => f.elements[n].value.trim();
+    if (!g('nome')) return modalMsg('Informe o nome.');
+    const ana = {queixa:g('a_queixa'), pele:g('a_pele'), foto:g('a_foto'), rotina:g('a_rotina'), fps:g('a_fps'), acidos:g('a_acidos'), isot:g('a_isot'), sol:g('a_sol'), meds:g('a_meds'), alergias:g('a_alergias'), gest:g('a_gest'), herpes:g('a_herpes'), cicat:g('a_cicat'), doencas:[...f.querySelectorAll('input[name=a_doencas]:checked')].map(i => i.value), previos:g('a_previos'), habitos:g('a_habitos'), tint:g('a_tint'), olhos:g('a_olhos'), fill:g('a_fill'), obs:g('a_obs'), termo:f.elements.a_termo.checked, termodata:g('a_termodata')};
+    const rec = {nome:g('nome'), tel:g('tel'), nasc:g('nasc'), email:g('email'), end:g('end'), primeira:f.elements.primeira.checked, indicou:g('indicou'), ana};
+    try {
+      const id = await writeDoc('clients', f.dataset.id || null, rec);
+      const pend = UI.pending; UI.pending = null; closeModal(); toast('Cliente salvo');
+      if (pend) openAppt({...pend, id:pend.id, clientId:id});
+    } catch (e){ modalMsg('Não consegui salvar. Tente de novo.'); }
+  },
+  async delClient(d, el){
+    if (S.appts.some(a => a.clientId === d.id)) return modalMsg('Este cliente tem agendamentos. Exclua-os antes.');
+    if (!confirmTwice(el)) return; try { await delDoc('clients', d.id); closeModal(); toast('Excluído'); } catch (e){ modalMsg('Erro ao excluir.'); }
+  },
+  newProc(){ openProc({}); },
+  editProc(d){ const p = S.procs.find(x => x.id === d.id); if (p) openProc(p); },
+  async saveProc(d, el){
+    const f = el.closest('form'), g = n => f.elements[n].value.trim();
+    if (!g('nome')) return modalMsg('Informe o nome.');
+    const items = S.products.filter(p => f.elements['use_' + p.id] && f.elements['use_' + p.id].checked).map(p => ({pid:p.id, qty:num(f.elements['qty_' + p.id].value)}));
+    try { await writeDoc('procs', f.dataset.id || null, {nome:g('nome'), price:num(g('price')), dur:Math.max(15, num(g('dur')) || 60), extra:num(g('extra')), items}); closeModal(); toast('Procedimento salvo'); } catch (e){ modalMsg('Não consegui salvar.'); }
+  },
+  async delProc(d, el){
+    if (S.appts.some(a => a.procId === d.id)) return modalMsg('Há agendamentos com este procedimento. Não dá para excluir.');
+    if (!confirmTwice(el)) return; try { await delDoc('procs', d.id); closeModal(); toast('Excluído'); } catch (e){ modalMsg('Erro ao excluir.'); }
+  },
+  newProd(){ openProd({}); },
+  editProd(d){ const p = S.products.find(x => x.id === d.id); if (p) openProd(p); },
+  async saveProd(d, el){
+    const f = el.closest('form'), g = n => f.elements[n].value.trim();
+    if (!g('nome')) return modalMsg('Informe o nome.');
+    try { await writeDoc('products', f.dataset.id || null, {nome:g('nome'), price:num(g('price')), uses:Math.max(1, num(g('uses')) || 1), obs:g('obs')}); closeModal(); toast('Produto salvo'); } catch (e){ modalMsg('Não consegui salvar.'); }
+  },
+  async delProd(d, el){ if (!confirmTwice(el)) return; try { await delDoc('products', d.id); closeModal(); toast('Excluído'); } catch (e){ modalMsg('Erro ao excluir.'); } },
+  newExp(){ openExp({}); },
+  editExp(d){ const e = S.expenses.find(x => x.id === d.id); if (e) openExp(e); },
+  async saveExp(d, el){
+    const f = el.closest('form'), g = n => f.elements[n].value.trim();
+    if (!g('nome')) return modalMsg('Informe a descrição.');
+    try { await writeDoc('expenses', f.dataset.id || null, {nome:g('nome'), cat:g('cat'), value:num(g('value')), kind:g('kind'), month:g('month')}); closeModal(); toast('Custo salvo'); } catch (e){ modalMsg('Não consegui salvar.'); }
+  },
+  async delExp(d, el){ if (!confirmTwice(el)) return; try { await delDoc('expenses', d.id); closeModal(); toast('Excluído'); } catch (e){ modalMsg('Erro ao excluir.'); } },
+  settings(){ openSettings(); },
+  async saveCfg(d, el){
+    const f = el.closest('form'), g = n => f.elements[n].value.trim();
+    if (toMin(g('end')) <= toMin(g('start'))) return modalMsg('O fim do expediente precisa ser depois do início.');
+    try { await db.doc('config/main').set({start:g('start'), end:g('end'), step:num(g('step')) || 60, monthlyAppts:Math.max(1, num(g('monthlyAppts')) || 1), margin:num(g('margin')), tax:num(g('tax'))}); closeModal(); toast('Ajustes salvos'); } catch (e){ modalMsg('Não consegui salvar.'); }
+  }
+};
+function shiftDay(n){ const d = parseISO(UI.day); d.setDate(d.getDate() + n); UI.day = iso(d); UI.calMonth = UI.day.slice(0, 7); render(); }
+function shiftMonth(n){ const [y, m] = UI.calMonth.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); UI.calMonth = d.getFullYear() + '-' + pad(d.getMonth() + 1); render(); }
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  if (el.tagName === 'A') return;
+  const fn = actions[el.dataset.a]; if (fn){ e.preventDefault(); fn(el.dataset, el); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'dayPick' && t.value){ UI.day = t.value; UI.calMonth = t.value.slice(0, 7); render(); }
+  else if (t.name === 'dashMonth' && t.value){ UI.dashMonth = t.value; render(); }
+  else if (t.name === 'procId' && t.form && t.form.dataset.f === 'appt'){
+    const p = S.procs.find(x => x.id === t.value); if (p){ t.form.elements.dur.value = p.dur || 60; t.form.elements.price.value = p.price || ''; }
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'cq'){ UI.clientQ = e.target.value; const l = $('#clist'); if (l) l.innerHTML = clientListHTML(); }
+});
+
+/* ---------- Firebase (login + banco de dados online) ---------- */
+// Cole aqui a configuração do seu projeto Firebase (Configurações do projeto › Seus apps › Web).
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB57EkDpRajAtn6UMAGfWYXxndgJuKVKbs",
+  authDomain: "barbosa-estetica.firebaseapp.com",
+  projectId: "barbosa-estetica",
+  storageBucket: "barbosa-estetica.firebasestorage.app",
+  messagingSenderId: "658675465060",
+  appId: "1:658675465060:web:86cb0d606fab33bbbb1871"
+};
+
+const SEED = {
+  procs:{
+    'limpeza-de-pele':{nome:'Limpeza de pele', price:180, dur:90, extra:0, items:[]},
+    'peeling':{nome:'Peeling', price:100, dur:60, extra:0, items:[]},
+    'hydra-gloss':{nome:'Hidragloss', price:120, dur:60, extra:0, items:[]},
+    'brow-lamination':{nome:'Brow Lamination', price:120, dur:60, extra:0, items:[]},
+    'design-de-sobrancelha':{nome:'Design de sobrancelha', price:50, dur:60, extra:0, items:[]},
+    'dermaplaning':{nome:'Dermaplaning', price:130, dur:60, extra:0, items:[]},
+    'microagulhamento':{nome:'Microagulhamento', price:0, dur:60, extra:0, items:[]}
+  },
+  expenses:{'aluguel':{nome:'Aluguel', cat:'Aluguel', value:600, kind:'mensal', month:'2026-11'}},
+  config:{main:{start:'08:00', end:'18:00', step:60, monthlyAppts:60, margin:40, tax:0}}
+};
+let auth = null, unsubs = [];
+
+function loginScreen(msg){
+  $('#app').innerHTML = `<div class="login"><h2>Bruna Barbosa</h2><div class="sub">Área restrita</div>
+  ${msg ? '<div class="msg">' + esc(msg) + '</div>' : ''}
+  <form id="lf" onsubmit="return false">
+    <label class="f"><span>E-mail</span><input type="email" name="em" autocomplete="username" required></label>
+    <label class="f"><span>Senha</span><input type="password" name="pw" autocomplete="current-password" required></label>
+    <button class="btn pri" data-a="doLogin" style="width:100%;margin-top:10px;padding:12px">Entrar</button>
+    <button type="button" class="btn sm" data-a="forgot" style="margin-top:12px;border:none;background:none;color:var(--mut)">Esqueci a senha</button>
+  </form>
+  <p class="note" style="margin-top:18px"><a href="index.html">← Voltar ao site</a></p></div>`;
+}
+Object.assign(actions, {
+  async doLogin(d, el){
+    const f = el.closest('form'), em = f.elements.em.value.trim(), pw = f.elements.pw.value;
+    if (!em || !pw) return;
+    el.disabled = true; el.textContent = 'Entrando…';
+    try { await auth.signInWithEmailAndPassword(em, pw); }
+    catch (e){ loginScreen(e.code === 'auth/too-many-requests' ? 'Muitas tentativas. Aguarde alguns minutos.' : 'E-mail ou senha incorretos.'); }
+  },
+  async forgot(){
+    const em = $('#lf') && $('#lf').elements.em.value.trim();
+    if (!em) return loginScreen('Digite seu e-mail acima e toque em “Esqueci a senha” de novo.');
+    try { await auth.sendPasswordResetEmail(em); loginScreen('Enviamos um link para redefinir a senha no seu e-mail.'); }
+    catch (e){ loginScreen('Não foi possível enviar. Confira o e-mail.'); }
+  },
+  async logout(){ closeModal(); await auth.signOut(); }
+});
+
+async function seedIfEmpty(){
+  try {
+    const p = await db.collection('procs').limit(1).get();
+    const c = await db.doc('config/main').get();
+    if (p.empty && !c.exists){
+      const b = db.batch();
+      Object.keys(SEED).forEach(col => Object.keys(SEED[col]).forEach(id => b.set(db.collection(col).doc(id), SEED[col][id])));
+      await b.commit();
+    }
+  } catch (e){}
+}
+
+function startData(){
+  UI.loaded = {}; UI.err = null; UI.timeout = false;
+  setTimeout(() => { UI.timeout = true; if (auth.currentUser) render(); }, 10000);
+  ['clients', 'appts', 'procs', 'products', 'expenses'].forEach(name => {
+    unsubs.push(db.collection(name).onSnapshot(snap => { S[name] = snap.docs.map(d => ({id:d.id, ...d.data()})); UI.loaded[name] = true; render(); },
+      err => { UI.err = err.code === 'permission-denied' ? 'este e-mail não tem permissão' : err.code; render(); }));
+  });
+  unsubs.push(db.doc('config/main').onSnapshot(s => { if (s.exists) S.cfg = {...S.cfg, ...s.data()}; UI.loaded.config = true; render(); },
+    err => { UI.err = err.code; render(); }));
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  if (!FIREBASE_CONFIG || typeof firebase === 'undefined'){
+    $('#app').innerHTML = '<div class="login"><h2>Bruna Barbosa</h2><div class="sub">Área restrita</div><p class="note">O sistema ainda não foi conectado ao banco de dados. Falta colar a configuração do Firebase neste arquivo.</p><p class="note" style="margin-top:14px"><a href="index.html">← Voltar ao site</a></p></div>';
+    return;
+  }
+  firebase.initializeApp(FIREBASE_CONFIG);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  try { db.enablePersistence({synchronizeTabs:true}).catch(() => {}); } catch (e){}
+  auth.onAuthStateChanged(async u => {
+    unsubs.forEach(f => f()); unsubs = [];
+    if (!u){ loginScreen(); return; }
+    $('#app').innerHTML = '<div class="empty">Carregando…</div>';
+    await seedIfEmpty();
+    startData();
+  });
+}
+boot();
+</script>
+</body>
+</html>
