@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /sistema.html
+Disallow: /sistema-novo.html
+Disallow: /assinar.html
+
+Sitemap: https://brunabarbosaestetica.com/sitemap.xml

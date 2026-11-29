@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha · Bruna Barbosa</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#291B18">
+<link rel="icon" type="image/png" href="img/icone-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--choc:#291B18;--rose:#79594F;--rose2:#5E423B;--nude2:#EADBD1;--marfim:#F1E9DF;--champ:#D4C29E;--bg:#F5EFE8;--card:#FFFDFA;--ink:#291B18;--mut:#76665F;--line:#E7DCD2;--bad:#A6453C;--badbg:#F6E2DD;--ok:#4A7452;--okbg:#E5EEE2;--disp:"Bodoni Moda",Georgia,serif;--txt:"Manrope",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15.5px/1.5 var(--txt);-webkit-text-size-adjust:100%}
+.topo{padding:calc(26px + env(safe-area-inset-top)) 20px 26px;background:radial-gradient(120% 150% at 100% 0,#7E5D52 0,#4A322C 45%,#291B18 100%);color:var(--marfim);border-radius:0 0 28px 28px;text-align:center}
+.topo .bb{font:400 34px/1 var(--disp);color:var(--champ)}
+.topo h1{margin:8px 0 4px;font:400 28px/1.1 var(--disp)}
+.topo p{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#D8C5B9}
+main{max-width:620px;margin:0 auto;padding:6px 16px calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 14px 30px -26px rgba(41,27,24,.55)}
+h2{font:400 22px/1.2 var(--disp);margin:0 0 6px}
+.s{color:var(--mut);font-size:13.5px}
+label.f{display:block;margin:12px 0}
+label.f>span{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:600}
+input,select,textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--rose)}
+.op{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+.sn{display:flex;gap:8px}
+.sn label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.termo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.6;white-space:pre-line}
+canvas{display:block;width:100%;height:190px;background:#fff;border:1.5px dashed #C6A99A;border-radius:14px;touch-action:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;font:600 15px var(--txt);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--choc);border-color:var(--choc);color:var(--marfim);width:100%;padding:16px}
+.msg{background:var(--badbg);color:var(--bad);border-radius:12px;padding:11px 13px;margin:10px 0}
+.fim{text-align:center;padding:40px 10px}
+.fim b{display:block;font:400 30px/1.2 var(--disp);margin-bottom:10px}
+.carregando{text-align:center;color:var(--mut);padding:50px 10px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="topo"><div class="bb">BB</div><h1>Bruna Barbosa</h1><p>Estética facial · Sinop — MT</p></header>
+<main id="app"><div class="carregando">Carregando sua ficha…</div></main>
+<script>
+"use strict";
+/* Página que a cliente abre pelo link do WhatsApp. Ela só consegue:
+   1) abrir o convite do link (com o código secreto que vem depois do #);
+   2) enviar a ficha uma única vez. Não consegue ver nenhum outro dado. */
+const DEMO = /[?&]demo=1/.test(location.search);
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const hoje = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const token = location.hash.slice(1).replace(/[^a-f0-9]/gi, '');
+const SN = ['Sim', 'Não'];
+const SAUDE = [
+  ['queixa', 'O que você quer melhorar na sua pele?', 'txt'],
+  ['pele', 'Como você acha que é sua pele?', ['Normal', 'Seca', 'Oleosa', 'Mista', 'Sensível', 'Não sei']],
+  ['rotina', 'O que você usa na pele em casa? (sabonete, hidratante, ácidos…)', 'txt'],
+  ['fps', 'Usa protetor solar todos os dias?', ['Sim', 'Às vezes', 'Não']],
+  ['acidos', 'Usa ácidos ou retinoides (ácido retinoico, adapaleno)?', SN],
+  ['isot', 'Tomou isotretinoína (Roacutan) nos últimos 6 meses?', SN],
+  ['sol', 'Tomou sol forte ou se bronzeou nos últimos dias?', SN],
+  ['meds', 'Usa algum remédio? (inclui anticoncepcional e hormônios)', 'txt'],
+  ['alergias', 'Tem alguma alergia? (cosméticos, remédios, látex…)', 'txt'],
+  ['gest', 'Está grávida ou amamentando?', SN],
+  ['herpes', 'Tem herpes labial?', SN],
+  ['cicat', 'Como é sua cicatrização?', ['Normal', 'Lenta', 'Faço queloide (cicatriz alta)']],
+  ['previos', 'Já fez outros procedimentos estéticos? Quais?', 'txt'],
+  ['habitos', 'Fuma? Bebe bastante água? Dorme bem?', 'txt']
+];
+const DOENCAS = ['Acne', 'Rosácea', 'Melasma / manchas', 'Dermatite', 'Psoríase', 'Vitiligo'];
+let db = null, convite = null, assinou = false;
+
+function campo(k, label, tipo){
+  if (tipo === 'txt') return `<label class="f"><span>${esc(label)}</span><textarea name="a_${k}" rows="2"></textarea></label>`;
+  if (tipo.length === 2) return `<div class="f" style="margin:12px 0"><span class="s" style="display:block;font-weight:600;margin-bottom:5px">${esc(label)}</span><div class="sn">${tipo.map(o => `<label><input type="radio" name="a_${k}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div></div>`;
+  return `<label class="f"><span>${esc(label)}</span><select name="a_${k}"><option value="">Escolha…</option>${tipo.map(o => `<option>${esc(o)}</option>`).join('')}</select></label>`;
+}
+function tela(v){
+  const nome = v.clienteNome || '';
+  $('#app').innerHTML = `
+  <div class="card"><h2>Olá, ${esc(nome.split(' ')[0])}! 💛</h2><p class="s">Esta é a sua ficha para <b>${esc(v.procNome)}</b>. Responda com calma: leva uns 3 minutos. Suas respostas vão direto e só para a Bruna.</p></div>
+  <form id="f" onsubmit="return false">
+  <div class="card"><h2>Sua saúde</h2>
+  <label class="f"><span>Nome completo</span><input name="nome" value="${esc(nome)}" autocomplete="name"></label>
+  <label class="f"><span>Data de nascimento</span><input type="date" name="nasc"></label>
+  ${SAUDE.map(q => campo(q[0], q[1], q[2])).join('')}
+  <div class="f" style="margin:12px 0"><span class="s" style="display:block;font-weight:600;margin-bottom:5px">Tem alguma destas condições?</span>${DOENCAS.map(d => `<label class="op"><input type="checkbox" name="doencas" value="${esc(d)}"> <span>${esc(d)}</span></label>`).join('')}</div>
+  </div>
+  <div class="card"><h2>Sobre ${esc(v.procNome)}</h2>
+  ${(v.perguntas || []).map(q => `<div style="margin:14px 0"><span class="s" style="display:block;font-weight:600;margin-bottom:6px">${esc(q.t)}</span><div class="sn">${SN.map(o => `<label><input type="radio" name="q_${esc(q.k)}" value="${o}"> ${o}</label>`).join('')}</div></div>`).join('')}
+  <label class="f"><span>Quer contar mais alguma coisa para a Bruna?</span><textarea name="obs" rows="3"></textarea></label>
+  </div>
+  <div class="card"><h2>Termo de consentimento</h2>
+  <div class="termo">${esc(v.termo)}</div>
+  <label class="op" style="margin-top:12px"><input type="checkbox" name="ok"> <span><b>Li, entendi e concordo com o termo acima, inclusive com os cuidados em casa.</b></span></label>
+  </div>
+  <div class="card"><h2>Uso de imagem</h2>
+  <div class="termo">${esc(v.imagemTexto)}</div>
+  ${(v.imagemOpcoes || []).map(o => `<label class="op"><input type="radio" name="img" value="${esc(o.v)}"> <span>${esc(o.l)}</span></label>`).join('')}
+  </div>
+  <div class="card"><h2>Assinatura</h2><p class="s">Assine com o dedo no quadro abaixo. Ela vale para a ficha, o termo e a autorização de imagem.</p>
+  <canvas id="cv" aria-label="Quadro para assinar"></canvas>
+  <button type="button" class="btn" id="limpar" style="margin-top:8px">Limpar assinatura</button>
+  </div>
+  <div id="erro"></div>
+  <button class="btn pri" id="enviar">Enviar minha ficha</button>
+  <p class="s" style="text-align:center;margin-top:14px">Depois de enviar, não dá para mudar. Se precisar corrigir algo, fale com a Bruna.</p>
+  </form>`;
+  prepararCanvas();
+  $('#limpar').onclick = () => { const c = $('#cv'); c.getContext('2d').clearRect(0, 0, c.width, c.height); assinou = false; };
+  $('#enviar').onclick = enviar;
+}
+function prepararCanvas(){
+  const cv = $('#cv'), r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  cv.width = r.width * d; cv.height = r.height * d;
+  const g = cv.getContext('2d'); g.scale(d, d); g.lineWidth = 2.4; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#291B18';
+  let ativo = false; const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onpointerdown = e => { ativo = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); g.beginPath(); g.moveTo(x, y); };
+  cv.onpointermove = e => { if (!ativo) return; const [x, y] = pt(e); g.lineTo(x, y); g.stroke(); assinou = true; };
+  cv.onpointerup = cv.onpointercancel = () => { ativo = false; };
+}
+function erro(m){ $('#erro').innerHTML = '<div class="msg">' + esc(m) + '</div>'; $('#erro').scrollIntoView({block:'center', behavior:'smooth'}); }
+async function enviar(){
+  const f = $('#f'), val = n => { const el = f.querySelector('[name="' + n + '"]:checked') || f.elements[n]; return el && el.value != null ? String(el.value).trim() : ''; };
+  if (!val('nome')) return erro('Escreva seu nome completo.');
+  const faltando = (convite.perguntas || []).filter(q => !f.querySelector('input[name="q_' + q.k + '"]:checked'));
+  if (faltando.length) return erro('Responda todas as perguntas sobre ' + convite.procNome + '.');
+  if (!f.elements.ok.checked) return erro('Para continuar, marque que leu e concorda com o termo de consentimento.');
+  if (!f.querySelector('input[name=img]:checked')) return erro('Escolha uma opção sobre o uso de imagem.');
+  if (!assinou) return erro('Assine com o dedo no quadro de assinatura.');
+  const ana = {}; SAUDE.forEach(q => { const v = val('a_' + q[0]); if (v) ana[q[0]] = v; });
+  const doencas = [...f.querySelectorAll('input[name=doencas]:checked')].map(i => i.value); if (doencas.length) ana.doencas = doencas;
+  const respostas = {}; (convite.perguntas || []).forEach(q => respostas[q.k] = val('q_' + q.k));
+  const cv = $('#cv'), w = 520, o = document.createElement('canvas'); o.width = w; o.height = Math.round(w * cv.height / cv.width);
+  const g = o.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, o.width, o.height); g.drawImage(cv, 0, 0, o.width, o.height);
+  const dados = {nome:val('nome'), nasc:val('nasc'), ana, respostas, obs:val('obs'), termoOk:true, imagemUso:val('img'), assin:o.toDataURL('image/jpeg', .7), data:hoje(), enviadoEm:new Date().toISOString()};
+  const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    if (DEMO){ const M = JSON.parse(localStorage.getItem('bb-demo') || '{}'); M.assinaturas = M.assinaturas || {}; if (M.assinaturas[token]) throw new Error('ja'); M.assinaturas[token] = dados; localStorage.setItem('bb-demo', JSON.stringify(M)); }
+    else await db.collection('assinaturas').doc(token).set(dados);
+    $('#app').innerHTML = '<div class="card fim"><b>Obrigada! 💛</b><p class="s">Sua ficha foi enviada para a Bruna. Até o seu atendimento!</p></div>';
+    window.scrollTo(0, 0);
+  } catch (e){ b.disabled = false; b.textContent = 'Enviar minha ficha'; erro('Não consegui enviar. Talvez esta ficha já tenha sido enviada. Se o problema continuar, fale com a Bruna pelo WhatsApp.'); }
+}
+function semConvite(m){ $('#app').innerHTML = '<div class="card fim"><b>Link inválido</b><p class="s">' + esc(m) + '</p></div>'; }
+function carregarScript(src){ return new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = falha; document.head.appendChild(s); }); }
+async function iniciar(){
+  if (!token || token.length < 20) return semConvite('Este link não está completo. Peça um novo link para a Bruna.');
+  if (DEMO){
+    let M = {}; try { M = JSON.parse(localStorage.getItem('bb-demo') || '{}'); } catch (e){}
+    const v = M.convites && M.convites[token];
+    if (!v) return semConvite('Não encontrei esta ficha (demonstração).');
+    if (M.assinaturas && M.assinaturas[token]) return semConvite('Esta ficha já foi enviada. Obrigada!');
+    convite = v; tela(v); return;
+  }
+  try {
+    const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    await carregarScript(v + 'firebase-app-compat.js'); await carregarScript(v + 'firebase-firestore-compat.js');
+    firebase.initializeApp({apiKey:"AIzaSyB57EkDpRajAtn6UMAGfWYXxndgJuKVKbs", authDomain:"barbosa-estetica.firebaseapp.com", projectId:"barbosa-estetica", storageBucket:"barbosa-estetica.firebasestorage.app", messagingSenderId:"658675465060", appId:"1:658675465060:web:86cb0d606fab33bbbb1871"});
+    db = firebase.firestore();
+    const s = await db.collection('convites').doc(token).get();
+    if (!s.exists) return semConvite('Não encontrei esta ficha. Peça um novo link para a Bruna.');
+    const v2 = s.data();
+    if (v2.status !== 'aguardando') return semConvite(v2.status === 'assinado' ? 'Esta ficha já foi enviada. Obrigada!' : 'Este link foi cancelado. Peça um novo link para a Bruna.');
+    convite = v2; tela(v2);
+  } catch (e){ semConvite('Não consegui abrir a ficha agora. Confira a internet ou peça um novo link para a Bruna.'); }
+}
+iniciar();
+</script>
+</body>
+</html>
