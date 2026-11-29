@@ -1190,6 +1190,43 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
 @keyframes respiraLuz{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
 .fx-reduzido .hist-cab .hist-titulo::before{animation:none}
 @media (prefers-reduced-motion:reduce){.hist-cab .hist-titulo::before{animation:none}}
+
+/* ===== v3.7 (29/11/2026): site mais curto e leve no celular ===== */
+/* "Sua pele merece atenção" ficou sozinha na seção escura */
+.historia{padding:16vh 0 14vh}
+.historia .cap-4{margin-bottom:0}
+/* "Cuidar é um investimento em você" agora fica logo antes da Bruna, em fundo claro */
+.investimento{position:relative;z-index:1;padding:16vh 0 14vh;color:#291B18}
+.investimento .cap{margin-bottom:0}
+.investimento .rotulo{color:#7C7A33}
+.investimento h2{font:400 clamp(38px,4.8vw,74px)/1.05 var(--display);margin:12px 0 18px;color:#291B18}
+.investimento h2 em{color:#8A5A50}
+.investimento .cap p{color:#5A463F}
+/* logo BB girando bem de leve atrás do "Vaidade não é fraqueza" */
+.mf-poder{overflow:hidden}
+.mf-marca{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);perspective:1200px;pointer-events:none;z-index:0}
+.mf-marca .bb-logo{display:inline-flex;font-size:clamp(230px,44vw,600px);color:rgba(247,196,178,.1);animation:giraBB 16s linear infinite;will-change:transform}
+@keyframes giraBB{to{transform:rotateY(360deg)}}
+.mf-poder h2{z-index:1}
+.fx-reduzido .mf-marca .bb-logo{animation:none}
+@media (prefers-reduced-motion:reduce){.mf-marca .bb-logo{animation:none}}
+/* o que sai da tela para de animar */
+.fora *,.fora *::before,.fora *::after{animation-play-state:paused!important}
+/* celular: sem os desfoques gigantes que travavam a rolagem */
+.leve .aura i,.leve .aura::before,.leve .aura::after,.leve .aura .grao{display:none}
+.leve .dossie .ficha{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(255,251,248,.98),rgba(250,236,228,.95))}
+.leve .carta[data-estado="passado"]{filter:none}
+.leve .carta.inteira::before{filter:brightness(.6) saturate(.9)}
+.leve .lupa .tag,.leve .carta .selo{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(58,44,38,.85)}
+.leve .exp-1{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(255,252,247,.96),rgba(240,228,214,.92))}
+.leve .ceu .nuvens b{filter:none;animation:none}
+.leve .mf-passo{filter:none!important}
+.leve .mf-poder::before{filter:none}
+.leve .ficha-tecnica::backdrop{backdrop-filter:none}
+.leve .pm-area.ativo path{filter:none}
+.leve .capa-luz{animation:none}
+/* o topo fixo com "mistura de cores" (difference) obrigava o celular a recompor a tela inteira a cada passo */
+.leve .topo,.leve .topo.na-capa,.leve .topo.no-dia{mix-blend-mode:normal;color:#FFF9F3;background:linear-gradient(180deg,rgba(41,27,24,.78),rgba(41,27,24,.45) 60%,rgba(41,27,24,0));padding-bottom:30px}
 </style>
 </head>
 <body>
@@ -1199,7 +1236,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
 </svg>
 
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i><div class="grao"></div></div>
-<div class="hist-fundo" aria-hidden="true"></div>
+
 
 <header class="topo">
   <a class="marca" href="#capa" aria-label="Bruna Barbosa"><span class="bb-logo" aria-hidden="true"><span class="esp">B</span><span>B</span></span><span>BRUNA BARBOSA</span></a>
@@ -1257,6 +1294,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
     </div>
   </div>
   <div class="mf-poder">
+    <div class="mf-marca" aria-hidden="true"><span class="bb-logo"><span class="esp">B</span><span>B</span></span></div>
     <h2><span class="mf-rv-1" data-fx="subir">Vaidade não é fraqueza.</span> <span class="mf-rv-2" data-fx="crescer" data-fx-atraso="200" data-fx-duracao="1400">É poder.</span></h2>
   </div>
 
@@ -1282,7 +1320,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
         <article class="momento"><span class="rotulo">11h · Meio do dia</span><h3>Sol na rua, ar-condicionado no trabalho.</h3><p>O brilho aparece na testa e no nariz, e a maquiagem começa a perder o acabamento.</p></article>
         <article class="momento"><span class="rotulo">15h · Tarde</span><h3>A zona T fala mais alto.</h3><p>A oleosidade se acumula, os poros ficam mais visíveis e o viço da manhã vai embora.</p></article>
         <article class="momento"><span class="rotulo">19h · Fim do dia</span><h3>Trânsito, calor, cansaço.</h3><p>E as mãos no rosto sem perceber. A pele carrega o que o dia deixou nela.</p></article>
-        <article class="momento"><span class="rotulo">23h · Noite</span><h3>Às vezes você tira a maquiagem. Às vezes, não.</h3><p>Amanhã tudo começa de novo. Quando foi a última vez que a sua pele teve uma pausa só dela?</p><a class="convite-discreto" href="#historia">Descubra os cuidados <span aria-hidden="true">↓</span></a></article>
+        <article class="momento"><span class="rotulo">23h · Noite</span><h3>Às vezes você tira a maquiagem. Às vezes, não.</h3><p>Amanhã tudo começa de novo. Quando foi a última vez que a sua pele teve uma pausa só dela?</p><a class="convite-discreto" href="#pele">Descubra os cuidados <span aria-hidden="true">↓</span></a></article>
       </div>
     </div>
     <div class="dia-medidores rotulo" aria-hidden="true">
@@ -1293,71 +1331,12 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   </div>
 </section>
 
-<!-- ===== 4. SKIN JOURNAL: A HISTÓRIA QUE SUA PELE CONTA ===== -->
-<section id="historia" class="historia" data-fx-fundo="#6F5148" data-fx-tinta="#F1E9DF" aria-labelledby="historia-titulo">
+<!-- ===== 4. SUA PELE MERECE ATENÇÃO ===== -->
+<section id="historia" class="historia" data-fx-fundo="#6F5148" data-fx-tinta="#F1E9DF" aria-label="Sua pele merece atenção">
   <div class="wrap">
-    <header class="hist-cab">
-
-      <div class="hist-titulo">
-        <canvas class="seda-tela" aria-hidden="true"></canvas>
-        <h2 id="historia-titulo"><span class="sc-l">A história que</span> <em class="sc-l">sua pele conta.</em></h2>
-        <p class="hist-pergunta">Quando foi a última vez que você cuidou dela?</p>
-      </div>
-    </header>
-
-    <div class="hist-trilho" aria-hidden="true"><i></i><b data-c="1">01</b><b data-c="2">02</b><b data-c="3">03</b><b data-c="4">04</b></div>
-    <article class="cap cap-1" data-cap="1">
-      <figure class="cap-foto" data-fx="esquerda" data-fx-duracao="1200"><img src="img/pele-macro.webp" alt="Detalhe editorial de pele com textura natural" width="440" height="550" loading="lazy" decoding="async" data-fx-paralaxe="0.06"></figure>
-      <div class="cap-txt">
-        <span class="cap-num" data-fx="surgir">01</span>
-        <h3 data-fx="subir">Tudo começa <em>na pele.</em></h3>
-        <p data-fx="surgir" data-fx-atraso="100">Ela é o maior órgão do corpo e a primeira barreira entre você e o mundo: segura a água que mantém a pele macia, ajuda a proteger contra o sol e contra microrganismos e se renova o tempo todo.</p>
-        <p class="cap-nota" data-fx="surgir" data-fx-atraso="200">Uma barreira bem cuidada é o que dá à pele aquele aspecto de saúde que não se finge com maquiagem.</p>
-      </div>
-    </article>
-
-    <article class="cap cap-2" data-cap="2">
-      <div class="cap-txt">
-        <span class="cap-num" data-fx="surgir">02</span>
-        <h3 data-fx="subir">O que ela enfrenta <em>todos os dias.</em></h3>
-        <p data-fx="surgir" data-fx-atraso="100">Ninguém vê. Mas em Sinop, com sol forte e calor, a sua pele luta o dia inteiro.</p>
-      </div>
-      <div class="arena" data-a="sol" data-fx="subir" data-fx-duracao="1200">
-        <div class="arena-lista" role="tablist" aria-label="O que a pele enfrenta">
-          <button type="button" role="tab" aria-selected="true" data-a="sol" data-frase="Ele não tira folga." data-txt="A radiação ultravioleta é a principal causa externa de manchas e envelhecimento precoce."><small>01</small><b>Sol</b><i></i></button>
-          <button type="button" role="tab" aria-selected="false" data-a="maquiagem" data-frase="Fica quando o dia acaba." data-txt="Quando não é bem removida, se mistura à oleosidade e ao suor nos poros."><small>02</small><b>Maquiagem</b><i></i></button>
-          <button type="button" role="tab" aria-selected="false" data-a="poluicao" data-frase="O que está no ar pousa em você." data-txt="Partículas e fumaça se depositam na superfície ao longo do dia."><small>03</small><b>Poluição</b><i></i></button>
-          <button type="button" role="tab" aria-selected="false" data-a="oleosidade" data-frase="Protege. Em excesso, aparece." data-txt="O sebo protege, mas em excesso deixa brilho e favorece cravos."><small>04</small><b>Oleosidade</b><i></i></button>
-          <button type="button" role="tab" aria-selected="false" data-a="ambiente" data-frase="Calor lá fora, frio aqui dentro." data-txt="Calor, ar-condicionado e banho quente mudam o equilíbrio de água da pele."><small>05</small><b>Ambiente</b><i></i></button>
-        </div>
-        <div class="arena-palco">
-          <img class="ar-pele" src="img/enfrenta.webp" alt="Retrato feminino com a pele em destaque" width="771" height="1070" loading="lazy" decoding="async">
-          <div class="ar-cor" aria-hidden="true"></div>
-          <img class="ar-sol" src="img/sol.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-          <canvas class="ar-canvas" aria-hidden="true"></canvas>
-          <div class="ar-legenda" aria-live="polite"><strong>Ele não tira folga.</strong><p>A radiação ultravioleta é a principal causa externa de manchas e envelhecimento precoce.</p></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="cap cap-3" data-cap="3">
-      <div class="cap-txt">
-        <span class="cap-num" data-fx="surgir">03</span>
-        <h3 data-fx="subir">Cuidar é um investimento <em>em você.</em></h3>
-        <p data-fx="surgir" data-fx-atraso="100">Quatro hábitos sustentam uma pele bonita. Toque em cada um.</p>
-      </div>
-      <div class="paineis" data-fx="subir" data-fx-duracao="1200">
-        <button type="button" class="painel p-1 aberto" aria-expanded="true"><img src="img/exp-vapor.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async"><span class="pn-n">01</span><span class="pn-t">Limpeza</span><span class="pn-d">De manhã e à noite, sem agredir a pele.</span></button>
-        <button type="button" class="painel p-2" aria-expanded="false"><img src="img/exp-mascara.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async"><span class="pn-n">02</span><span class="pn-t">Hidratação</span><span class="pn-d">Na medida certa para o seu tipo de pele.</span></button>
-        <button type="button" class="painel p-3" aria-expanded="false"><img src="img/sol.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><span class="pn-n">03</span><span class="pn-t">Protetor solar</span><span class="pn-d">Todos os dias, inclusive nos dias nublados.</span></button>
-        <button type="button" class="painel p-4" aria-expanded="false"><img src="img/bruna.webp" alt="" width="800" height="1422" loading="lazy" decoding="async"><span class="pn-n">04</span><span class="pn-t">Acompanhamento</span><span class="pn-d">Um olhar profissional vê o que o espelho de casa não mostra.</span></button>
-      </div>
-    </article>
-
-    <article class="cap cap-4" data-cap="4">
+    <article class="cap cap-4 foco">
       <figure class="cap-faixa" data-fx="surgir" data-fx-duracao="1400"><img src="img/merece.webp" alt="Retrato feminino de olhos fechados, com a mão no rosto" width="2000" height="667" loading="lazy" decoding="async"></figure>
       <div class="cap-txt">
-        <span class="cap-num" data-fx="surgir">04</span>
         <h3 data-fx="palavras">Sua pele merece <em>atenção.</em></h3>
         <p data-fx="surgir" data-fx-atraso="150">Autocuidado é uma escolha, não um prêmio. Você não precisa de uma ocasião especial para se sentir extraordinária.</p>
         <a class="convite-discreto" href="#" data-wa="Olá, Bruna! Conheci seu site e quero cuidar da minha pele. Você poderia me informar os horários disponíveis?" data-fx="surgir" data-fx-atraso="250">Quero cuidar de mim <span aria-hidden="true">→</span></a>
@@ -1520,6 +1499,24 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   </div>
 </section>
 
+<!-- ===== 7b. CUIDAR É UM INVESTIMENTO (antes da Bruna) ===== -->
+<section id="investimento" class="investimento" data-fx-fundo="#D3CEC4" data-fx-tinta="#291B18" aria-labelledby="investimento-titulo">
+  <div class="wrap">
+    <article class="cap cap-3">
+      <div class="cap-txt">
+        <span class="rotulo" data-fx="surgir">Em casa e com a Bruna</span>
+        <h2 id="investimento-titulo" data-fx="subir">Cuidar é um investimento <em>em você.</em></h2>
+        <p data-fx="surgir" data-fx-atraso="100">Quatro hábitos sustentam uma pele bonita. Toque em cada um.</p>
+      </div>
+      <div class="paineis" data-fx="subir" data-fx-duracao="1200">
+        <button type="button" class="painel p-1 aberto" aria-expanded="true"><img src="img/exp-vapor.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async"><span class="pn-n">01</span><span class="pn-t">Limpeza</span><span class="pn-d">De manhã e à noite, sem agredir a pele.</span></button>
+        <button type="button" class="painel p-2" aria-expanded="false"><img src="img/exp-mascara.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async"><span class="pn-n">02</span><span class="pn-t">Hidratação</span><span class="pn-d">Na medida certa para o seu tipo de pele.</span></button>
+        <button type="button" class="painel p-3" aria-expanded="false"><img src="img/sol.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><span class="pn-n">03</span><span class="pn-t">Protetor solar</span><span class="pn-d">Todos os dias, inclusive nos dias nublados.</span></button>
+        <button type="button" class="painel p-4" aria-expanded="false"><img src="img/bruna.webp" alt="" width="800" height="1422" loading="lazy" decoding="async"><span class="pn-n">04</span><span class="pn-t">Acompanhamento</span><span class="pn-d">Um olhar profissional vê o que o espelho de casa não mostra.</span></button>
+      </div>
+    </article>
+  </div>
+</section>
 <!-- ===== 8. A BRUNA ===== -->
 <section id="bruna" class="bruna" data-fx-fundo="#CDD0C6" data-fx-tinta="#291B18">
   <div class="wrap bruna-grade">
@@ -1662,6 +1659,20 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   var wa = function(msg){ return "https://wa.me/" + FONE + "?text=" + encodeURIComponent(msg); };
   var pedido = function(o){ return "Olá, Bruna! Conheci seu site e gostaria de saber mais sobre " + o + ". Você poderia me informar os valores e horários disponíveis?"; };
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* celular e tablet: menos efeitos pesados (desfoques grandes, blobs que se mexem) para a rolagem não travar */
+  var LEVE = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+  if (LEVE) document.documentElement.classList.add("leve");
+  /* arrastar o dedo para o lado: chama cb(+1) para a direita→esquerda (próximo) e cb(-1) para o contrário */
+  function deslizar(el, cb, ignorar){
+    var x0 = null, y0 = 0, t0 = 0;
+    el.addEventListener("touchstart", function(e){ if (e.touches.length !== 1 || (ignorar && e.target.closest(ignorar))){ x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive:true});
+    el.addEventListener("touchend", function(e){ if (x0 === null) return; var p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - t0 < 900) cb(dx < 0 ? 1 : -1); }, {passive:true});
+  }
+  /* animações em CSS param quando a seção sai da tela */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("fora", !e.isIntersecting); }); }, {rootMargin:"200px 0px"});
+    document.querySelectorAll("main > section, body > section").forEach(function(s){ io.observe(s); });
+  }
   var prog = function(el){ var pc = el.offsetHeight - innerHeight; if (pc <= 0) return parseFloat(getComputedStyle(el).getPropertyValue("--progresso")) || 0; return Math.max(0, Math.min(1, -el.getBoundingClientRect().top / pc)); }; /* mesma conta do motor, sem esperar o quadro dele */
   var lim = function(v){ return Math.max(0, Math.min(1, v)); };
   document.getElementById("ano").textContent = new Date().getFullYear();
@@ -1681,7 +1692,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
     blobs[2].style.transform = "translate(" + (Math.sin(a*1.6)*10).toFixed(1) + "vmax," + (Math.cos(a)*-8).toFixed(1) + "vmax)";
     aura.style.opacity = (.3 + .7 * lim(g * 2.4)).toFixed(3); /* no topo quase não clareia */
   }
-  var FUNDOS = [["capa","#291B18"],["manifesto","#2B1C19"],["dia","#4E352F"],["historia","#6F5148"],["pele","#EEE5DB"],["resultados","#E4D8C6"],["dossie","#D8CFC5"],["bruna","#CDD0C6"],["experiencia","#EFE7DB"],["convite","#291B18"]].map(function(p){ return {el: document.getElementById(p[0]), c: [1,3,5].map(function(k){ return parseInt(p[1].substr(k,2),16); })}; });
+  var FUNDOS = [["capa","#291B18"],["manifesto","#2B1C19"],["dia","#4E352F"],["historia","#6F5148"],["pele","#EEE5DB"],["resultados","#E4D8C6"],["dossie","#D8CFC5"],["investimento","#D3CEC4"],["bruna","#CDD0C6"],["experiencia","#EFE7DB"],["convite","#291B18"]].map(function(p){ return {el: document.getElementById(p[0]), c: [1,3,5].map(function(k){ return parseInt(p[1].substr(k,2),16); })}; });
   function pintarFundoVivo(){
     var centro = innerHeight/2, zona = innerHeight*.35, cor = FUNDOS[0].c;
     for (var i = 0; i < FUNDOS.length; i++){
@@ -1700,7 +1711,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   function atualizarFlutuante(){ waFlut.classList.toggle("visivel", scrollY > innerHeight * .8); atualizarTopo(); }
   /* no céu da cena 3 o topo usa a mesma cor das letras da cena */
   var topo = document.querySelector(".topo"); topo.classList.toggle("na-capa", scrollY < innerHeight * .5);
-  function atualizarTopo(){ var s = document.getElementById("dia"), r = s.getBoundingClientRect(), no = r.top <= 40 && r.bottom > 60; topo.classList.toggle("no-dia", no); topo.classList.toggle("na-capa", scrollY < innerHeight * .5); topo.style.color = no ? s.querySelector(".fx-palco").style.getPropertyValue("--dia-tinta") : ""; }
+  function atualizarTopo(){ var s = document.getElementById("dia"), r = s.getBoundingClientRect(), no = r.top <= 40 && r.bottom > 60; topo.classList.toggle("no-dia", no); topo.classList.toggle("na-capa", scrollY < innerHeight * .5); topo.style.color = no && !LEVE ? s.querySelector(".fx-palco").style.getPropertyValue("--dia-tinta") : ""; }
 
   /* ---- Cena 2: "antes da sua voz" em foco ---- */
   var foco = document.querySelector(".mf-foco"), passos = foco.querySelectorAll(".mf-passo"), focoPontos = foco.querySelectorAll(".mf-foco-pontos i"), focoIdx = -1;
@@ -1728,7 +1739,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   (function(){
     var sem = 7, rnd = function(){ sem = (sem * 16807) % 2147483647; return sem / 2147483647; };
     dia.querySelectorAll(".estrelas i").forEach(function(el, n){
-      var s = []; for (var k = 0, q = n ? 28 : 150; k < q; k++) s.push((rnd()*100).toFixed(1) + "vw " + (rnd()*78).toFixed(1) + "vh 0 " + (rnd() > .85 ? ".5px" : "0") + " rgba(255,255,255," + (.45 + rnd()*.55).toFixed(2) + ")");
+      var s = []; for (var k = 0, q = n ? 28 : (LEVE ? 70 : 150); k < q; k++) s.push((rnd()*100).toFixed(1) + "vw " + (rnd()*78).toFixed(1) + "vh 0 " + (rnd() > .85 ? ".5px" : "0") + " rgba(255,255,255," + (.45 + rnd()*.55).toFixed(2) + ")");
       el.style.boxShadow = s.join(",");
     });
   })();
@@ -1759,133 +1770,16 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   }
 
 
-  /* ---- Cena 4: o trilho liga os capítulos 01 → 04 ---- */
-  var hist = document.getElementById("historia"), caps = hist.querySelectorAll(".cap"), trilho = hist.querySelector(".hist-trilho"), marcos = trilho.querySelectorAll("b"), wrapH = hist.querySelector(".wrap");
-  if (!reduzido) hist.classList.add("js-caps");
-  function posTrilho(){
-    var w = wrapH.getBoundingClientRect();
-    caps.forEach(function(c, i){ var r = c.getBoundingClientRect(); marcos[i].style.setProperty("--y", (r.top - w.top + Math.min(90, r.height/2)) + "px"); });
-    var y0 = parseFloat(marcos[0].style.getPropertyValue("--y")), y1 = parseFloat(marcos[3].style.getPropertyValue("--y"));
-    trilho.querySelector("i").style.setProperty("--t0", y0 + "px"); trilho.querySelector("i").style.bottom = (w.height - y1) + "px";
-  }
-  /* cor de fundo que muda a cada capítulo */
-  var histFundo = document.querySelector(".hist-fundo"), CORES_CAP = ["#5E443D","#6A4D45","#76574D","#7F6256","#79594F"];
-  function pintarFundo(){
-    var r = hist.getBoundingClientRect(), meio = innerHeight * .55, k = 0;
-    caps.forEach(function(c, i){ if (c.getBoundingClientRect().top < meio) k = i + 1; });
-    histFundo.style.setProperty("--hf", CORES_CAP[k]);
-    histFundo.style.setProperty("--ho", (.9 * Math.min(lim((innerHeight*.75 - r.top)/(innerHeight*.55)), lim((r.bottom - innerHeight*.25)/(innerHeight*.55)))).toFixed(3));
-  }
-  function atualizarHistoria(){
-    pintarFundo();
-    var meio = innerHeight * .55, foco = -1;
-    caps.forEach(function(c, i){ var r = c.getBoundingClientRect(); if (r.top < meio) foco = i; marcos[i].classList.toggle("on", r.top < meio); });
-    caps.forEach(function(c, i){ c.classList.toggle("foco", i === foco || (foco < 0 && i === 0)); });
-    var a = marcos[0].getBoundingClientRect().top, b = marcos[3].getBoundingClientRect().top;
-    trilho.querySelector("i").style.setProperty("--linha", lim((meio - a) / Math.max(1, b - a)).toFixed(3));
-  }
-  posTrilho(); addEventListener("resize", posTrilho); addEventListener("load", function(){ posTrilho(); atualizarHistoria(); });
-  /* ---- Abertura da história: letras que surgem e fitas de seda rosé em movimento ---- */
+  /* ---- "Cuidar é um investimento": os quatro painéis abrem no toque ou no mouse ---- */
   (function(){
-    var caixa = hist.querySelector(".hist-titulo"), tit = caixa.querySelector("h2"), n = 0;
-    tit.setAttribute("aria-label", tit.textContent);
-    tit.querySelectorAll(".sc-l").forEach(function(l){
-      var txt = l.textContent; l.textContent = ""; l.setAttribute("aria-hidden","true");
-      txt.split(" ").forEach(function(p, i){ if (i) l.appendChild(document.createTextNode(" ")); var pal = document.createElement("span"); pal.className = "pal"; p.split("").forEach(function(c){ var s = document.createElement("span"); s.className = "letra"; s.textContent = c; s.style.setProperty("--n", n++); pal.appendChild(s); }); l.appendChild(pal); });
-    });
-    if (false) hist.querySelectorAll(".ht-indice button").forEach(function(b){ b.addEventListener("click", function(){ var c = hist.querySelector('.cap[data-cap="' + b.dataset.ir + '"]'); scrollTo({top: c.getBoundingClientRect().top + scrollY - 90, behavior: reduzido ? "auto" : "smooth"}); }); });
-    var cv = caixa.querySelector("canvas"), g = cv.getContext("2d"), W = 0, H = 0, mx = .5, alvoMx = .5, visivel = false, rodando = false;
-    /* fita: [altura, espessura, onda, velocidade, fase, cor, força] */
-    var FITAS = [[.24,.15,.10,.00022,0,"246,190,170",.20],[.36,.10,.13,-.00017,1.7,"236,160,150",.17],[.66,.19,.09,.00015,3.1,"214,126,128",.17],[.76,.09,.12,-.00026,4.4,"248,216,190",.17],[.52,.06,.15,.0003,2.3,"255,226,212",.11]];
-    function medir(){ var d = Math.min(1.6, window.devicePixelRatio || 1); W = caixa.clientWidth; H = caixa.clientHeight; cv.width = W*d; cv.height = H*d; g.setTransform(d,0,0,d,0,0); }
-    function pintar(t){
-      mx += (alvoMx - mx)*.04; g.clearRect(0,0,W,H); g.globalCompositeOperation = "lighter";
-      FITAS.forEach(function(f){
-        var cima = [], baixo = [];
-        for (var i = 0; i <= 60; i++){
-          var u = i/60, x = u*(W + 80) - 40, a = u*6.283*1.15 + t*f[3] + f[4];
-          var y = H*(f[0] + Math.sin(a)*f[2] + Math.sin(a*2.1 + t*f[3]*1.6)*f[2]*.34 + (mx - .5)*.06*Math.sin(u*3.14));
-          var esp = H*f[1]*(.18 + .82*Math.abs(Math.sin(a*.7 + f[4] + t*f[3]*.8)));
-          cima.push([x, y - esp/2]); baixo.push([x, y + esp/2]);
-        }
-        var gr = g.createLinearGradient(0,0,W,0); gr.addColorStop(0,"rgba("+f[5]+",0)"); gr.addColorStop(.3,"rgba("+f[5]+","+f[6]+")"); gr.addColorStop(.55,"rgba("+f[5]+","+(f[6]*.35).toFixed(3)+")"); gr.addColorStop(.8,"rgba("+f[5]+","+f[6]+")"); gr.addColorStop(1,"rgba("+f[5]+",0)");
-        g.fillStyle = gr; g.beginPath(); cima.forEach(function(p, i){ if (i) g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1]); }); for (var k = baixo.length-1; k >= 0; k--) g.lineTo(baixo[k][0], baixo[k][1]); g.closePath(); g.fill();
-        for (var l = 0; l < 3; l++){ g.strokeStyle = "rgba("+f[5]+","+(f[6]*(l ? .55 : 1.5)).toFixed(3)+")"; g.lineWidth = l ? .6 : 1.1; g.beginPath(); cima.forEach(function(p, i){ var y = p[1] + (baixo[i][1] - p[1])*l*.33; if (i) g.lineTo(p[0],y); else g.moveTo(p[0],y); }); g.stroke(); }
-      });
-      g.globalCompositeOperation = "source-over";
-    }
-    function laco(t){ if (!visivel){ rodando = false; return; } pintar(t); requestAnimationFrame(laco); }
-    medir(); pintar(9000); addEventListener("resize", medir);
-    if (window.ResizeObserver) new ResizeObserver(function(){ if (caixa.clientWidth !== W || caixa.clientHeight !== H){ medir(); pintar(performance.now()); } }).observe(caixa);
-    caixa.addEventListener("pointermove", function(e){ alvoMx = e.clientX / innerWidth; });
-    if (reduzido){ caixa.classList.add("on"); return; }
-    new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; if (visivel){ if (es[0].intersectionRatio > .3) caixa.classList.add("on"); if (!rodando){ rodando = true; requestAnimationFrame(laco); } } }, {threshold:[0,.35]}).observe(caixa);
-  })();
-
-  /* ---- Cap. 2: a arena do que a pele enfrenta ---- */
-  (function(){
-    var arena = hist.querySelector(".arena"), abas = arena.querySelectorAll("[role=tab]"), palco = arena.querySelector(".arena-palco"), leg = arena.querySelector(".ar-legenda");
-    var cv = arena.querySelector("canvas"), g = cv.getContext("2d"), W = 0, H = 0, tipo = "sol", ps = [], naTela = false, relogioAuto = 0, manual = false, rodando = false;
-    var Q = { sol:70, maquiagem:150, poluicao:170, oleosidade:42, ambiente:9 };
-    function nova(inicio){ var r = Math.random; return { x:r()*W, y: inicio ? r()*H : -10, r:r(), v:.3 + r(), f:r()*6.28 }; }
-    function semear(){ ps = []; for (var i = 0; i < Q[tipo]; i++) ps.push(nova(true)); }
-    function medir(){ var d = Math.min(2, window.devicePixelRatio || 1); W = palco.clientWidth; H = palco.clientHeight; cv.width = W*d; cv.height = H*d; g.setTransform(d,0,0,d,0,0); semear(); }
-    function bola(x, y, raio, cor){ g.fillStyle = cor; g.beginPath(); g.arc(x, y, raio, 0, 6.29); g.fill(); }
-    function pintar(t){
-      g.clearRect(0,0,W,H);
-      if (tipo === "sol"){ /* raios que giram e poeira dourada */
-        g.save(); g.translate(W*.84, H*.08); g.rotate(t/9000); g.globalCompositeOperation = "lighter";
-        for (var k = 0; k < 14; k++){ g.rotate(6.283/14); var gr = g.createLinearGradient(0,0,H,0); gr.addColorStop(0,"rgba(255,214,150,"+(.2 + .08*Math.sin(t/700 + k)).toFixed(3)+")"); gr.addColorStop(1,"rgba(255,190,120,0)"); g.fillStyle = gr; g.beginPath(); g.moveTo(0,0); g.lineTo(H, -H*.045); g.lineTo(H, H*.045); g.fill(); }
-        g.restore();
-      }
-      ps.forEach(function(p, i){
-        if (tipo === "sol"){ p.y += p.v*.7; p.x -= p.v*.45; bola(p.x, p.y, .8 + p.r*1.8, "rgba(255,226,170," + (.3 + .5*Math.abs(Math.sin(t/600 + p.f))).toFixed(3) + ")"); }
-        else if (tipo === "maquiagem"){ p.y += p.v*.35; p.x += Math.sin(t/900 + p.f)*.35; var c = ["233,170,150","196,110,116","224,196,170","150,92,80"][i % 4]; bola(p.x, p.y, 1 + p.r*p.r*7, "rgba(" + c + "," + (.22 + p.r*.4).toFixed(3) + ")"); }
-        else if (tipo === "poluicao"){ p.x += p.v*1.1; p.y += Math.sin(t/500 + p.f)*.5; if (p.x > W + 20){ p.x = -20; p.y = Math.random()*H; } if (i < 18){ var gf = g.createRadialGradient(p.x,p.y,0,p.x,p.y,40 + p.r*70); gf.addColorStop(0,"rgba(190,178,166,.16)"); gf.addColorStop(1,"rgba(190,178,166,0)"); g.fillStyle = gf; g.fillRect(p.x-110,p.y-110,220,220); } else bola(p.x, p.y, .6 + p.r*2.2, "rgba(36,28,24," + (.35 + p.r*.5).toFixed(3) + ")"); }
-        else if (tipo === "oleosidade"){ var raio = 3 + p.r*13; p.y += (.08 + p.v*.28)*(.4 + p.r); var go = g.createRadialGradient(p.x - raio*.35, p.y - raio*.4, 0, p.x, p.y, raio); go.addColorStop(0,"rgba(255,253,240,.9)"); go.addColorStop(.28,"rgba(255,226,160,.35)"); go.addColorStop(.85,"rgba(214,162,72,.2)"); go.addColorStop(1,"rgba(255,236,190,.5)"); bola(p.x, p.y, raio, go); }
-        else { var y0 = H*(.08 + i*.085); g.strokeStyle = i % 2 ? "rgba(255,200,150,.42)" : "rgba(226,232,214,.4)"; g.lineWidth = 1 + (i % 3); g.beginPath(); for (var x = 0; x <= W; x += 10){ var yy = y0 + Math.sin(x/80 + t/(900 + i*90)*(i % 2 ? 1 : -1) + p.f)*(14 + p.r*20); if (x) g.lineTo(x, yy); else g.moveTo(x, yy); } g.stroke(); return; }
-        if (p.y > H + 20 || (tipo === "sol" && p.x < -20)){ var n = nova(false); if (tipo === "sol") n.x = Math.random()*(W*1.4); ps[i] = n; }
-      });
-    }
-    function laco(t){ if (!naTela){ rodando = false; return; } pintar(t); requestAnimationFrame(laco); }
-    function escolher(i){
-      var b = abas[i]; tipo = b.dataset.a; arena.dataset.a = tipo;
-      abas.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); x.tabIndex = x === b ? 0 : -1; });
-      leg.querySelector("strong").textContent = b.dataset.frase; leg.querySelector("p").textContent = b.dataset.txt;
-      leg.classList.remove("troca"); void leg.offsetWidth; leg.classList.add("troca");
-      var lista = b.parentNode; if (lista.scrollWidth > lista.clientWidth) lista.scrollTo({left: b.offsetLeft - lista.offsetLeft - 40, behavior:"smooth"});
-      semear(); if (reduzido) pintar(1000);
-    }
-    var atualA = function(){ for (var i = 0; i < abas.length; i++) if (abas[i].getAttribute("aria-selected") === "true") return i; return 0; };
-    function parar(){ clearInterval(relogioAuto); relogioAuto = 0; arena.classList.remove("auto"); }
-    function passar(){ if (manual || reduzido || relogioAuto) return; arena.classList.add("auto"); relogioAuto = setInterval(function(){ escolher((atualA() + 1) % abas.length); }, 4500); }
-    abas.forEach(function(b, i){
-      b.tabIndex = i ? -1 : 0;
-      b.addEventListener("click", function(){ manual = true; parar(); escolher(i); });
-      b.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse" && atualA() !== i){ manual = true; parar(); escolher(i); } });
-      b.addEventListener("keydown", function(e){ var n = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if (!n) return; e.preventDefault(); var k = (i + n + abas.length) % abas.length; manual = true; parar(); escolher(k); abas[k].focus(); });
-    });
-    medir(); addEventListener("resize", medir);
-    if (!reduzido && matchMedia("(pointer: fine)").matches){
-      palco.addEventListener("pointermove", function(e){ var r = palco.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5; palco.style.transform = "perspective(1100px) rotateY(" + (x*9).toFixed(2) + "deg) rotateX(" + (-y*7).toFixed(2) + "deg)"; });
-      palco.addEventListener("pointerleave", function(){ palco.style.transform = ""; });
-    }
-    if (window.ResizeObserver) new ResizeObserver(function(){ if (palco.clientWidth !== W || palco.clientHeight !== H){ medir(); if (reduzido) pintar(1000); } }).observe(palco);
-    if (reduzido){ pintar(1000); return; }
-    new IntersectionObserver(function(es){ naTela = es[0].isIntersecting; if (naTela){ passar(); if (!rodando){ rodando = true; requestAnimationFrame(laco); } } else parar(); }, {threshold:.2}).observe(arena);
-  })();
-
-  /* ---- Cap. 3: os quatro painéis abrem no toque ou no mouse ---- */
-  (function(){
-    var paineis = hist.querySelectorAll(".painel");
-    function abrir(alvo){ paineis.forEach(function(x){ x.classList.toggle("aberto", x === alvo); x.setAttribute("aria-expanded", x === alvo ? "true" : "false"); }); setTimeout(posTrilho, 800); }
+    var paineis = document.querySelectorAll("#investimento .painel");
+    function abrir(alvo){ paineis.forEach(function(x){ x.classList.toggle("aberto", x === alvo); x.setAttribute("aria-expanded", x === alvo ? "true" : "false"); }); }
     paineis.forEach(function(b){
       b.addEventListener("click", function(){ abrir(b); });
       b.addEventListener("focus", function(){ abrir(b); });
       b.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") abrir(b); });
     });
   })();
-
   /* ---- Fichas técnicas (validar com a Bruna antes de publicar) ---- */
   var TRAT = [
     {n:"Limpeza de pele", q:"Procedimento de higienização profunda do rosto, feito em etapas por uma profissional.", c:"Higienização, esfoliação, emoliência para amolecer o conteúdo dos poros, extração manual dos cravos, máscara calmante e hidratação, finalizando com protetor solar.", b:"Poros mais desobstruídos, menos cravos, oleosidade mais equilibrada e pele mais macia, com aspecto mais saudável. Os resultados variam de pessoa para pessoa.", p:"A maioria dos tipos de pele, especialmente oleosas, mistas e com tendência a cravos. A frequência ideal é definida na avaliação.", k:"Evitar sol, maquiagem e ácidos nas primeiras 24 a 48 horas e manter hidratação e protetor solar.", x:"Pele com queimadura solar, feridas abertas, infecção ativa (como herpes) ou inflamação intensa na região. Quem usa ou usou isotretinoína recentemente precisa de avaliação especial.", m:"Dermaplaning, Hidragloss, Peeling"},
@@ -1991,6 +1885,14 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
     });
   });
 
+  /* no celular: arrastar para o lado também passa de um tratamento para o outro */
+  function irTratamento(i){
+    i = Math.max(0, Math.min(N - 1, i)); var topo = dossie.getBoundingClientRect().top + scrollY, percurso = dossie.offsetHeight - innerHeight;
+    if (reduzido){ fichas[i].scrollIntoView({block:"center"}); return; }
+    scrollTo({top: topo + percurso * (i + .5) / N, behavior: "smooth"});
+  }
+  deslizar(dossie, function(d){ irTratamento(atualIdx + d); }, ".indice");
+
   /* ---- Cena 9: A experiência ---- */
   var exp = document.getElementById("experiencia"), quadros = exp.querySelectorAll(".quadro"), pontos = exp.querySelectorAll(".exp-pontos i"), expIdx = 0;
   function atualizarExperiencia(){
@@ -2002,7 +1904,8 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   /* ---- Vídeo da Bruna: só toca quando aparece ---- */
   var video = document.querySelector(".filme video");
   if (video && !reduzido){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ video.preload = "auto"; var t = video.play(); if (t && t.catch) t.catch(function(){}); } else video.pause(); }); }, {threshold:.25}).observe(video);
+    /* no celular o vídeo só começa quando está bem visível, para não travar a passagem dos tratamentos para a Bruna */
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ video.preload = "auto"; var t = video.play(); if (t && t.catch) t.catch(function(){}); } else video.pause(); }); }, {threshold: LEVE ? .6 : .25}).observe(video);
   }
 
   if (reduzido){
@@ -2012,11 +1915,11 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
     rosto.style.setProperty("--br",".6"); rosto.style.setProperty("--ol",".9"); rosto.style.setProperty("--ca","1"); horaTag.textContent = "23:00"; relogio.textContent = "07h → 23h";
     estadoPele.textContent = "Do rosto limpo pela manhã ao fim do dia: brilho, oleosidade e cansaço se acumulam.";
     medidores.forEach(function(b){ b.style.setProperty("--v", "1"); });
-    camadas.forEach(function(b){ b.style.setProperty("--c","1"); }); marcos.forEach(function(m){ m.classList.add("on"); }); trilho.querySelector("i").style.setProperty("--linha","1");
+    camadas.forEach(function(b){ b.style.setProperty("--c","1"); });
     addEventListener("scroll", atualizarFlutuante, {passive:true}); atualizarFlutuante();
   } else {
     var agendado = false;
-    function quadro(){ agendado = false; pintarFundoVivo(); atualizarAura(); atualizarFoco(); atualizarDia(); atualizarHistoria(); atualizarDossie(); atualizarExperiencia(); atualizarFlutuante(); }
+    function quadro(){ agendado = false; pintarFundoVivo(); if (!LEVE) atualizarAura(); atualizarFoco(); atualizarDia(); atualizarDossie(); atualizarExperiencia(); atualizarFlutuante(); }
     addEventListener("scroll", function(){ if (!agendado){ agendado = true; requestAnimationFrame(quadro); } }, {passive:true});
     addEventListener("resize", quadro); atualizarTopo();
     addEventListener("load", function(){ quadro(); });
@@ -2068,16 +1971,24 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   lupa.addEventListener("keydown", function(e){ var dx = {ArrowLeft:-1,ArrowRight:1}[e.key] || 0, dy = {ArrowUp:-1,ArrowDown:1}[e.key] || 0; if (!dx && !dy) return; e.preventDefault(); alvo.x = lim(alvo.x + dx*.06); alvo.y = lim(alvo.y + dy*.06); ultimoToque = performance.now(); if (reduzido){ atual.x = alvo.x; atual.y = alvo.y; } });
   lupa.style.setProperty("--r", raio() + "px");
   addEventListener("resize", function(){ lupa.style.setProperty("--r", raio() + "px"); });
-  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; }).observe(lupa);
   prepararDepois(RES[0]);
-  (function passeio(t){
-    if (visivel){
-      if (!ativo && performance.now() - ultimoToque > 1800 && !reduzido){ var s = t/2600; alvo.x = .45 + Math.sin(s)*.25; alvo.y = .45 + Math.sin(s*1.7)*.2; }
-      var k = reduzido ? 1 : .14; atual.x += (alvo.x-atual.x)*k; atual.y += (alvo.y-atual.y)*k;
+  /* a lente só se mexe enquanto a lupa está na tela (antes rodava o tempo todo e pesava no celular) */
+  var rodandoLupa = false, ultLx = -1, ultLy = -1, entrouLupa = 0;
+  function passeio(t){
+    if (!visivel){ rodandoLupa = false; return; }
+    /* no celular a lente passeia sozinha só nos primeiros segundos; depois para e espera o toque */
+    if (LEVE && !ativo && performance.now() - entrouLupa > 6000 && performance.now() - ultimoToque > 1800){ requestAnimationFrame(passeio); return; }
+    if (!ativo && performance.now() - ultimoToque > 1800 && !reduzido){ var s = t/2600; alvo.x = .45 + Math.sin(s)*.25; alvo.y = .45 + Math.sin(s*1.7)*.2; }
+    var k = reduzido ? 1 : .14; atual.x += (alvo.x-atual.x)*k; atual.y += (alvo.y-atual.y)*k;
+    if (Math.abs(atual.x - ultLx) > .0006 || Math.abs(atual.y - ultLy) > .0006){
+      ultLx = atual.x; ultLy = atual.y;
       lupa.style.setProperty("--lx", (atual.x*100).toFixed(2) + "%"); lupa.style.setProperty("--ly", (atual.y*100).toFixed(2) + "%"); guiar();
     }
     requestAnimationFrame(passeio);
-  })(0);
+  }
+  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; if (visivel && !rodandoLupa){ rodandoLupa = true; entrouLupa = performance.now(); requestAnimationFrame(passeio); } }).observe(lupa);
+  /* no celular: arrastar para o lado troca o resultado (limpeza → sobrancelha → Hidragloss) */
+  deslizar(lupa, function(d){ trocarResultado(resIdx + d); });
 
   /* ---- Experiências: inclinação 3D e luz que segue o cursor ---- */
   if (!reduzido && matchMedia("(pointer: fine)").matches){
