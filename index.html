@@ -24,7 +24,7 @@
 <meta name="geo.region" content="BR-MT">
 <meta name="geo.placename" content="Sinop">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BeautySalon","name":"Bruna Barbosa · Estética Facial","url":"https://brunabarbosaestetica.com/","image":"https://brunabarbosaestetica.com/img/compartilhar.jpg","telephone":"+55-66-99922-4214","address":{"@type":"PostalAddress","addressLocality":"Sinop","addressRegion":"MT","addressCountry":"BR"},"areaServed":{"@type":"City","name":"Sinop"},"sameAs":["https://www.instagram.com/bru1barbosa/"],"founder":{"@type":"Person","name":"Bruna Barbosa"},"knowsAbout":["Limpeza de pele","Peeling","Microagulhamento","Dermaplaning","Brow Lamination","Design de sobrancelha","Hidragloss"]}
+{"@context":"https://schema.org","@type":"BeautySalon","name":"Bruna Barbosa Estética Facial","url":"https://brunabarbosaestetica.com/","image":"https://brunabarbosaestetica.com/img/compartilhar.jpg","telephone":"+55-66-99922-4214","address":{"@type":"PostalAddress","streetAddress":"R. C-1, 60 - Sala no MK Instituto, Setor Residencial Norte","addressLocality":"Sinop","addressRegion":"MT","postalCode":"78550-334","addressCountry":"BR"},"hasMap":"https://www.google.com/maps/search/?api=1&query=R.+C-1,+60+-+St.+Res.+Norte,+Sinop+-+MT,+78550-334","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"11:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"11:00"}],"areaServed":{"@type":"City","name":"Sinop"},"sameAs":["https://www.instagram.com/bru1barbosa/"],"founder":{"@type":"Person","name":"Bruna Barbosa"},"knowsAbout":["Limpeza de pele","Peeling","Microagulhamento","Dermaplaning","Brow Lamination","Design de sobrancelha","Hidragloss"]}
 </script>
 <link rel="preload" as="image" href="img/capa.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1196,7 +1196,8 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
 .historia{padding:16vh 0 14vh}
 .historia .cap-4{margin-bottom:0}
 /* "Cuidar é um investimento em você" agora fica logo antes da Bruna, em fundo claro */
-.investimento{position:relative;z-index:1;padding:16vh 0 14vh;color:#291B18}
+.investimento{position:relative;z-index:1;padding:14vh 0 10vh;color:#291B18;text-align:center}
+.investimento h2{max-width:900px;margin-inline:auto!important}
 .investimento .cap{margin-bottom:0}
 .investimento .rotulo{color:#7C7A33}
 .investimento h2{font:400 clamp(38px,4.8vw,74px)/1.05 var(--display);margin:12px 0 18px;color:#291B18}
@@ -1225,6 +1226,51 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
 .leve .ficha-tecnica::backdrop{backdrop-filter:none}
 .leve .pm-area.ativo path{filter:none}
 .leve .capa-luz{animation:none}
+/* etiquetas Antes/Depois legíveis no celular */
+.leve .lupa .tag,.leve .carta .selo{color:#FFF6EE}
+/* ===== v3.8: localização ===== */
+.local{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,32px);align-items:stretch;padding-bottom:96px}
+.local-card{background:#1F1412;border:1px solid rgba(212,194,158,.25);border-radius:28px;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:12px;color:var(--marfim)}
+.local-card .rotulo{color:var(--champagne,#D4C29E)}
+.local-card h2{font:400 clamp(34px,4vw,54px)/1.05 var(--display);margin:4px 0 6px;color:var(--marfim)}
+.local-card h2 em{color:#F2C0AB}
+.local-card address{font-style:normal;font-size:17px;line-height:1.6;color:#EADBCF}
+.local-hora{margin:0;font-size:14px;color:#BFA99D}
+.local-nome{margin:0;font:500 13px/1.4 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--marfim)}
+.local-ref{margin:0;font-size:15px;line-height:1.55;color:#D9C7BA}
+.local-ref b{color:var(--marfim);font-weight:600}
+.local-ir{margin-top:auto;align-self:stretch;justify-content:center;border:1px solid rgba(241,233,223,.45);background:transparent;color:var(--marfim);border-radius:999px;padding:16px 24px;font-size:16px;text-decoration:none;display:flex}
+.local-ir:hover{background:rgba(241,233,223,.1)}
+.local-mapa{border-radius:28px;overflow:hidden;min-height:380px;background:#E8DFD4;box-shadow:0 40px 80px -50px rgba(0,0,0,.7)}
+.local-mapa iframe{display:block;width:100%;height:100%;min-height:380px;border:0}
+@media(max-width:860px){.local{grid-template-columns:1fr;padding-bottom:72px}.local-mapa,.local-mapa iframe{min-height:340px}.local-ir{margin-top:14px}}
+/* celular: mais cortes de peso (misturas de cor e brilhos animados) */
+.leve .rosto .f-tom,.leve .rosto .f-rubor,.leve .rosto .f-olheira{mix-blend-mode:normal}
+.leve .rosto .f-tom{opacity:calc(var(--ca,0)*.22)}
+.leve .rosto .f-rubor{opacity:calc(var(--ol,0)*.22 + var(--ca,0)*.08)}
+.leve .rosto .f-olheira{opacity:calc(var(--ca,0)*.3)}
+.leve .mf-final em{animation:none;filter:none}
+.leve .exp-3::after,.leve .exp-3 h3 em,.leve .exp-1 .exp-arte::after,.leve .exp-3 .exp-arte,.leve .exp-3 .exp-arte::before,.leve .exp-3 .exp-arte::after{animation:none}
+.leve .brilhos{display:none}
+.leve .pm-area.ativo path{animation:contorna 1.1s cubic-bezier(.4,0,.2,1) both}
+.leve .ft-foto{animation:none}
+.leve .ceu .estrelas i.pisca{animation:none}
+/* ===== Conheça sua pele no celular: gaveta com as respostas ===== */
+.pm-folha-topo{display:none}
+@media(max-width:860px){
+  .pm-grade>.pm-painel{display:none}
+  body>.pm-painel{position:fixed;left:8px;right:8px;bottom:8px;z-index:80;max-height:min(58vh,560px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    background:#FBF6F1;color:var(--chocolate,#291B18);border-radius:24px;padding:0 16px 16px;box-shadow:0 -24px 60px -18px rgba(41,27,24,.6);
+    opacity:1!important;visibility:hidden;transform:translateY(calc(100% + 24px))!important;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s!important}
+  body>.pm-painel.aberta{visibility:visible;transform:none!important;transition:transform .45s cubic-bezier(.22,1,.36,1)!important}
+  body>.pm-painel .pm-folha-topo{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2;margin:0 -16px 6px;padding:12px 10px 10px 16px;background:#FBF6F1;border-bottom:1px solid rgba(121,89,79,.15)}
+  .pm-folha-chips{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .pm-folha-chips::-webkit-scrollbar{display:none}
+  .pm-folha-chips button{all:unset;flex:none;padding:8px 12px;border-radius:999px;font:500 13px/1 var(--texto);color:var(--chocolate-2,#4A3029);background:rgba(121,89,79,.08);border:1px solid rgba(121,89,79,.2)}
+  .pm-folha-chips button.on{background:var(--chocolate,#291B18);color:#FFF8F2;border-color:transparent}
+  .pm-folha-fechar{all:unset;flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:var(--chocolate,#291B18);background:rgba(121,89,79,.1)}
+  body.folha-aberta .wa-flutuante{opacity:0!important;pointer-events:none!important}
+}
 /* o topo fixo com "mistura de cores" (difference) obrigava o celular a recompor a tela inteira a cada passo */
 .leve .topo,.leve .topo.na-capa,.leve .topo.no-dia{mix-blend-mode:normal;color:#FFF9F3;background:linear-gradient(180deg,rgba(41,27,24,.78),rgba(41,27,24,.45) 60%,rgba(41,27,24,0));padding-bottom:30px}
 </style>
@@ -1269,9 +1315,9 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
 </section>
 
 <!-- ===== 2. MONÓLOGO ===== -->
-<section id="manifesto" class="manifesto" data-fx-fundo="#2B1C19" data-fx-tinta="#F1E9DF" aria-label="Manifesto">
+<section id="manifesto" class="manifesto" data-fx-fundo="#2B1C19" data-fx-tinta="#F1E9DF" aria-label="Vaidade é poder">
   <div class="mf-abre">
-    <p class="mf-chapeu rotulo" data-fx="surgir">O manifesto</p>
+
     <p class="mf-frase">
       <span class="mf-forte" data-fx="esquerda" data-fx-duracao="1100">Você acha</span>
       <span class="mf-mao" data-fx="surgir" data-fx-atraso="250" data-fx-duracao="1400">que isso não tem nada</span>
@@ -1499,22 +1545,10 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   </div>
 </section>
 
-<!-- ===== 7b. CUIDAR É UM INVESTIMENTO (antes da Bruna) ===== -->
-<section id="investimento" class="investimento" data-fx-fundo="#D3CEC4" data-fx-tinta="#291B18" aria-labelledby="investimento-titulo">
+<!-- ===== 7b. CUIDAR É UM INVESTIMENTO (frase antes da Bruna) ===== -->
+<section id="investimento" class="investimento" data-fx-fundo="#D3CEC4" data-fx-tinta="#291B18" aria-label="Cuidar é um investimento em você">
   <div class="wrap">
-    <article class="cap cap-3">
-      <div class="cap-txt">
-        <span class="rotulo" data-fx="surgir">Em casa e com a Bruna</span>
-        <h2 id="investimento-titulo" data-fx="subir">Cuidar é um investimento <em>em você.</em></h2>
-        <p data-fx="surgir" data-fx-atraso="100">Quatro hábitos sustentam uma pele bonita. Toque em cada um.</p>
-      </div>
-      <div class="paineis" data-fx="subir" data-fx-duracao="1200">
-        <button type="button" class="painel p-1 aberto" aria-expanded="true"><img src="img/exp-vapor.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async"><span class="pn-n">01</span><span class="pn-t">Limpeza</span><span class="pn-d">De manhã e à noite, sem agredir a pele.</span></button>
-        <button type="button" class="painel p-2" aria-expanded="false"><img src="img/exp-mascara.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async"><span class="pn-n">02</span><span class="pn-t">Hidratação</span><span class="pn-d">Na medida certa para o seu tipo de pele.</span></button>
-        <button type="button" class="painel p-3" aria-expanded="false"><img src="img/sol.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><span class="pn-n">03</span><span class="pn-t">Protetor solar</span><span class="pn-d">Todos os dias, inclusive nos dias nublados.</span></button>
-        <button type="button" class="painel p-4" aria-expanded="false"><img src="img/bruna.webp" alt="" width="800" height="1422" loading="lazy" decoding="async"><span class="pn-n">04</span><span class="pn-t">Acompanhamento</span><span class="pn-d">Um olhar profissional vê o que o espelho de casa não mostra.</span></button>
-      </div>
-    </article>
+    <h2 data-fx="subir">Cuidar é um investimento <em>em você.</em></h2>
   </div>
 </section>
 <!-- ===== 8. A BRUNA ===== -->
@@ -1617,6 +1651,21 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
         <details><summary>Como faço para agendar?</summary><p>É só chamar no WhatsApp. A Bruna responde com os horários disponíveis e os valores de cada procedimento.</p></details>
       </div>
     </div>
+
+    <div class="local" id="local">
+      <div class="local-card" data-fx="subir">
+        <span class="rotulo">Onde fica a sala</span>
+        <h2>Venha <em>me visitar.</em></h2>
+        <p class="local-nome">Bruna Barbosa Estética Facial</p>
+        <address>R. C-1, 60 · Sala no MK Instituto<br>Setor Residencial Norte · Sinop — MT<br>CEP 78550-334</address>
+        <p class="local-ref">A sala fica dentro do <b>MK Instituto</b> (Instituto Michaelli Katherine): o prédio claro com o “MK” dourado na fachada.</p>
+        <p class="local-hora">Segunda a sexta: 8h–11h e 13h–18h · Sábado: 8h–11h<br>Sempre com hora marcada</p>
+        <a class="btn local-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.+C-1,+60+-+St.+Res.+Norte,+Sinop+-+MT,+78550-334" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+      <div class="local-mapa" data-fx="surgir">
+        <iframe title="Mapa: R. C-1, 60, Sinop — MT" src="https://maps.google.com/maps?q=R.+C-1,+60+-+St.+Res.+Norte,+Sinop+-+MT,+78550-334&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -1639,7 +1688,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   <div class="wrap">
     <div class="rodape-grade">
       <div><div style="font-size:72px;margin-bottom:18px;color:var(--acento)"><span class="bb-logo" aria-hidden="true"><span class="esp">B</span><span>B</span></span></div><div class="marca-g">Bruna<br><em style="color:var(--acento)">Barbosa</em></div><p class="rotulo" style="margin-top:14px;color:var(--suave-esc)">Estética facial · Sinop — MT</p></div>
-      <div><h4 class="rotulo">Contato</h4><a class="wa" href="https://wa.me/5566999224214" target="_blank" rel="noopener">WhatsApp (66) 99922-4214</a><a href="https://www.instagram.com/bru1barbosa/" target="_blank" rel="noopener">Instagram @bru1barbosa</a><span class="linha-r">Sinop — MT · com hora marcada</span></div>
+      <div><h4 class="rotulo">Contato</h4><a class="wa" href="https://wa.me/5566999224214" target="_blank" rel="noopener">WhatsApp (66) 99922-4214</a><a href="https://www.instagram.com/bru1barbosa/" target="_blank" rel="noopener">Instagram @bru1barbosa</a><a href="https://www.google.com/maps/search/?api=1&amp;query=R.+C-1,+60+-+St.+Res.+Norte,+Sinop+-+MT,+78550-334" target="_blank" rel="noopener">R. C-1, 60 · Sala no MK Instituto · Setor Residencial Norte · Sinop — MT · 78550-334</a><span class="linha-r">Com hora marcada</span></div>
       <div><h4 class="rotulo">Tratamentos</h4><a href="#dossie">Limpeza de pele</a><a href="#dossie">Peeling</a><a href="#dossie">Microagulhamento</a><a href="#dossie">Brow Lamination</a><a href="#dossie">Hidragloss</a></div>
     </div>
     <div class="rodape-base">
@@ -1854,6 +1903,40 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   });
   fixar("testa");
 
+  /* Celular: as respostas sobem numa gaveta por cima da tela, com os botões das regiões dentro dela,
+     e a página rola sozinha para a parte do rosto escolhida. Assim não precisa tocar, descer e voltar. */
+  (function(){
+    var mob = matchMedia("(max-width: 860px)"), casa = pmPainel.parentNode, aberta = false;
+    var topo = document.createElement("div"); topo.className = "pm-folha-topo";
+    topo.innerHTML = '<div class="pm-folha-chips">' + [].map.call(pmBotoes, function(b){ return '<button type="button" data-r="' + b.dataset.r + '">' + b.textContent.trim() + '</button>'; }).join("") + '</div><button type="button" class="pm-folha-fechar" aria-label="Fechar">×</button>';
+    pmPainel.insertBefore(topo, pmPainel.firstChild);
+    var chips = topo.querySelectorAll("[data-r]");
+    function marcarChips(){ chips.forEach(function(c){ c.classList.toggle("on", c.dataset.r === regAtual); }); var on = topo.querySelector(".on"); if (on) on.scrollIntoView({block:"nearest", inline:"center"}); }
+    function mostrarRegiao(r){
+      /* rola a página para a região tocada ficar visível acima da gaveta */
+      var area = pm.querySelector('.pm-area[data-r="' + r + '"]'); if (!area) return;
+      var b = area.getBoundingClientRect(), livreTopo = 70, livreFim = innerHeight - Math.min(innerHeight * .58, 560);
+      var alvo = livreTopo + (livreFim - livreTopo) / 2, dy = (b.top + b.height / 2) - alvo;
+      if (Math.abs(dy) > 12) scrollBy({top: dy, behavior: reduzido ? "auto" : "smooth"});
+    }
+    function abrir(r){
+      if (!mob.matches) return;
+      if (pmPainel.parentNode !== document.body) document.body.appendChild(pmPainel);
+      aberta = true; pmPainel.classList.add("aberta"); document.body.classList.add("folha-aberta");
+      marcarChips(); pmPainel.scrollTop = 0; mostrarRegiao(r);
+    }
+    function fechar(){ aberta = false; pmPainel.classList.remove("aberta"); document.body.classList.remove("folha-aberta"); }
+    pmAreas.forEach(function(a){ a.addEventListener("click", function(){ abrir(a.dataset.r); }); });
+    pmBotoes.forEach(function(b){ b.addEventListener("click", function(){ abrir(b.dataset.r); }); });
+    chips.forEach(function(c){ c.addEventListener("click", function(){ fixar(c.dataset.r); marcarChips(); pmPainel.scrollTop = 0; mostrarRegiao(c.dataset.r); }); });
+    topo.querySelector(".pm-folha-fechar").addEventListener("click", fechar);
+    /* saiu da seção: a gaveta fecha sozinha */
+    new IntersectionObserver(function(es){ if (!es[0].isIntersecting && aberta) fechar(); }, {threshold:0}).observe(pmRosto);
+    /* virou computador (girou a tela / redimensionou): o painel volta para o lugar dele */
+    function lugar(){ if (!mob.matches){ fechar(); if (pmPainel.parentNode !== casa) casa.appendChild(pmPainel); } }
+    if (mob.addEventListener) mob.addEventListener("change", lugar); else if (mob.addListener) mob.addListener(lugar);
+  })();
+
   /* ---- Cena 7: Dossiê interativo ---- */
   var dossie = document.getElementById("dossie");
   var botoes = dossie.querySelectorAll(".indice button"), cartas = dossie.querySelectorAll(".carta"), fichas = dossie.querySelectorAll(".ficha"), camadas = dossie.querySelectorAll(".camadas b");
@@ -1956,6 +2039,8 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
   function prepararDepois(r){ lDepois.classList.toggle("guiada", !!r.pts); lDepois.style.width = r.pts ? r.w + "px" : ""; lDepois.style.height = r.pts ? r.h + "px" : ""; lDepois.style.transform = ""; }
   function trocarResultado(k){
     resIdx = (k + RES.length) % RES.length; var r = RES[resIdx];
+    /* a lente volta para o meio da foto nova (antes ficava parada no canto e a foto parecia cortada) */
+    alvo.x = atual.x = .5; alvo.y = atual.y = .45; ultimoToque = 0; entrouLupa = performance.now(); ultLx = -1;
     itens.forEach(function(b){ b.setAttribute("aria-pressed", +b.dataset.k === resIdx ? "true" : "false"); });
     lupa.classList.add("trocando");
     setTimeout(function(){ lAntes.src = r.a; lDepois.src = r.d; prepararDepois(r); lupa.style.setProperty("--ar", r.ar); lupa.setAttribute("aria-label", "Lupa interativa: a foto mostra o antes e a lente revela o depois de " + r.txt + ". Use as setas do teclado para mover a lente."); lupa.style.setProperty("--r", raio() + "px"); setTimeout(function(){ lupa.classList.remove("trocando"); }, 60); }, reduzido ? 0 : 300);
@@ -1978,7 +2063,7 @@ h1 em,h2 em,h3 em,.mh-2{font-family:var(--fem);font-style:italic;font-weight:500
     if (!visivel){ rodandoLupa = false; return; }
     /* no celular a lente passeia sozinha só nos primeiros segundos; depois para e espera o toque */
     if (LEVE && !ativo && performance.now() - entrouLupa > 6000 && performance.now() - ultimoToque > 1800){ requestAnimationFrame(passeio); return; }
-    if (!ativo && performance.now() - ultimoToque > 1800 && !reduzido){ var s = t/2600; alvo.x = .45 + Math.sin(s)*.25; alvo.y = .45 + Math.sin(s*1.7)*.2; }
+    if (!ativo && performance.now() - ultimoToque > 1800 && !reduzido){ var s = (performance.now() - entrouLupa)/2600, amp = LEVE ? .16 : .25; alvo.x = .5 + Math.sin(s)*amp; alvo.y = .45 + Math.sin(s*1.7)*(LEVE ? .12 : .2); }
     var k = reduzido ? 1 : .14; atual.x += (alvo.x-atual.x)*k; atual.y += (alvo.y-atual.y)*k;
     if (Math.abs(atual.x - ultLx) > .0006 || Math.abs(atual.y - ultLy) > .0006){
       ultLx = atual.x; ultLy = atual.y;
